@@ -1,0 +1,203 @@
+@import 'tailwindcss';
+
+@import '@fontsource/plus-jakarta-sans/400.css';
+@import '@fontsource/plus-jakarta-sans/500.css';
+@import '@fontsource/plus-jakarta-sans/600.css';
+@import '@fontsource/plus-jakarta-sans/700.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import '@fontsource/lora/400.css';
+@import '@fontsource/lora/500.css';
+@import '@fontsource/lora/600.css';
+@import '@fontsource/lora/400-italic.css';
+@import '@fontsource/nanum-pen-script/400.css';
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
+@import '@fontsource/caveat/500.css';
+@import '@fontsource/caveat/700.css';
+@import '@fontsource/gaegu/400.css';
+@import '@fontsource/gaegu/700.css';
+@import '@fontsource/silkscreen/400.css';
+@import '@fontsource/silkscreen/700.css';
+
+@theme {
+  /*
+   * The live site uses the paid "PP Editorial New Regular" for display type.
+   * Substituted with Lora (a free, high-contrast serif) until a licensed
+   * copy of PP Editorial New is available to self-host.
+   */
+  --font-display: 'Lora', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-hand: 'Nanum Pen Script', cursive;
+
+  --color-paper: #ffffff;
+  --color-paper-dim: #f3f4f7;
+  --color-ink: #15161a;
+  --color-signal: #16309a;
+  --color-periwinkle: #a0a3ff;
+  --color-sage: #3f7d58;
+  --color-sage-light: #e4f2e8;
+  --color-amber: #16309a;
+  --color-figma: #8427de;
+
+  /* Hero-only "Iris" palette — scoped to the hero collage, not the site system. */
+  --font-iris-serif: 'Instrument Serif', Georgia, serif;
+  --font-iris-sans: 'Space Grotesk', system-ui, sans-serif;
+  --font-iris-hand: 'Caveat', cursive;
+  --color-iris-bg: #c5cffd;
+  --color-iris-periwinkle: #a9bbfa;
+  --color-iris-sky: #8fb0f7;
+  --color-iris-pink: #f8b6d2;
+  --color-iris-pink-deep: #f28fb9;
+  --color-iris-blue: #6d86f2;
+  --color-iris-cream: #fbf8f1;
+  --color-iris-muted: #5e5c66;
+
+  /* "Doodle Desk" palette — overall page backdrop, Hero and Footer. */
+  --font-doodle-hand: 'Gaegu', cursive;
+  --font-doodle-script: 'Caveat', cursive;
+  --font-doodle-pixel: 'Silkscreen', monospace;
+  --font-doodle-sans: 'Space Grotesk', system-ui, sans-serif;
+  --color-doodle-cream: #fbf6ea;
+  --color-doodle-paper: #fffdf7;
+  --color-doodle-ink: #141414;
+  --color-doodle-muted: #6b675e;
+  --color-doodle-cobalt: #16309a;
+  --color-doodle-cobalt-dark: #0f2270;
+  --color-doodle-cobalt-light: #2343c4;
+  --color-doodle-cobalt-pale: #9fb2ff;
+  --color-doodle-tomato: #ff5a36;
+  --color-doodle-tomato-dark: #c43d20;
+  --color-doodle-butter: #f5c542;
+  --color-doodle-sage: #3f7d58;
+}
+
+@layer base {
+  * {
+    border-color: color-mix(in srgb, var(--color-ink) 10%, transparent);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-paper);
+  }
+
+  a {
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  @keyframes doodle-hop {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -10px; }
+  }
+
+  @keyframes doodle-hop-fast {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -16px; }
+  }
+
+  @keyframes doodle-wiggle {
+    0%, 100% { rotate: 0deg; }
+    25% { rotate: -6deg; }
+    75% { rotate: 6deg; }
+  }
+
+  @keyframes doodle-pop {
+    0% { scale: 0.2; opacity: 0; }
+    60% { scale: 1.15; opacity: 1; }
+    100% { scale: 1; opacity: 1; }
+  }
+
+  @keyframes doodle-pixel-in {
+    0% { scale: 0; opacity: 0; }
+    100% { scale: 1; opacity: 1; }
+  }
+
+  .animate-doodle-hop {
+    animation: doodle-hop 0.7s ease-in-out infinite;
+  }
+
+  .animate-doodle-hop-fast {
+    animation: doodle-hop-fast 0.35s ease-in-out infinite;
+  }
+
+  .animate-doodle-wiggle {
+    animation: doodle-wiggle 0.5s ease-in-out;
+  }
+
+  .animate-doodle-pop {
+    animation: doodle-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* Pixel-like marks pop in on a stepped (8-bit) timing — the "paper and
+     type" elements elsewhere use smooth easing instead; the contrast is
+     intentional. */
+  .animate-doodle-pixel-in {
+    animation: doodle-pixel-in 0.3s steps(6, end);
+  }
+
+  /* Footer sky: clouds drift left to right, slowly, on a loop. */
+  @keyframes footer-cloud {
+    from { transform: translateX(-45vw); }
+    to { transform: translateX(110vw); }
+  }
+
+  .animate-footer-cloud {
+    animation: footer-cloud 100s linear infinite;
+  }
+
+  .grain::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.045;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Fit whole stamp perforations along each edge, even as form fields wrap. */
+.postcard {
+  --pitch: clamp(22px, 4vw, 32px);
+  --hole: calc(var(--pitch) * .32);
+  --cut: transparent calc(var(--hole) - .5px), black calc(var(--hole) + .5px);
+  mask:
+    radial-gradient(circle at top, var(--cut)) 0 0 / var(--pitch) 100% round no-repeat,
+    radial-gradient(circle at bottom, var(--cut)) 0 0 / var(--pitch) 100% round no-repeat,
+    radial-gradient(circle at left, var(--cut)) 0 0 / 100% var(--pitch) no-repeat round,
+    radial-gradient(circle at right, var(--cut)) 0 0 / 100% var(--pitch) no-repeat round;
+  mask-composite: intersect;
+}
