@@ -32,3 +32,6 @@ claude-code-frontend-skills-main/
 taste-skill-main/
 .claude/skills/
 .claude/settings.local.json
+
+.vercel
+.env*

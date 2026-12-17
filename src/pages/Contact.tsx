@@ -29,17 +29,24 @@ export function Contact() {
     if (sendState === 'sending') return
     const form = e.currentTarget
     setSendState('sending')
+    // Never leave the button stuck: give up after 12 s and show the fallback message.
+    const abort = new AbortController()
+    const giveUp = window.setTimeout(() => abort.abort(), 12000)
     try {
       const res = await fetch('https://formsubmit.co/ajax/' + email, {
         method: 'POST',
         headers: { Accept: 'application/json' },
         body: new FormData(form),
+        signal: abort.signal,
       })
-      if (!res.ok) throw new Error(String(res.status))
+      const data: { success?: string | boolean } = await res.json().catch(() => ({}))
+      if (!res.ok || data.success === false || data.success === 'false') throw new Error('not sent')
       form.reset()
       setSendState('sent')
     } catch {
       setSendState('error')
+    } finally {
+      window.clearTimeout(giveUp)
     }
   }
 
