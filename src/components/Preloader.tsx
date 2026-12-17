@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react'
 import logoD from '../../used images/brand and logos/logo-d.png'
 
 const KEY = 'intro-seen'
-const NAME = 'Drashti Patadiya'
 
 const paper = {
   backgroundColor: 'var(--color-doodle-cream)',
@@ -13,7 +12,7 @@ const paper = {
 }
 
 /**
- * First-visit intro: the name is written onto cream paper letter by letter while a counter runs
+ * First-visit intro: the D logo pops in on cream paper while a line fills and a counter runs
  * to 100, then the paper splits down the middle and slides apart to reveal the page.
  */
 export function Preloader() {
@@ -53,8 +52,16 @@ export function Preloader() {
     <AnimatePresence>
       {show && (
         <motion.div aria-hidden className="fixed inset-0 z-[200]" exit={{ transition: { duration: 0.9 } }}>
-          <motion.div className="absolute inset-y-0 left-0 w-1/2" style={paper} exit={exitHalf('-100%')} />
-          <motion.div className="absolute inset-y-0 right-0 w-1/2" style={paper} exit={exitHalf('100%')} />
+          <motion.div
+            className="absolute inset-0"
+            style={{ ...paper, clipPath: 'inset(0 49.9% 0 0)' }}
+            exit={exitHalf('-50%')}
+          />
+          <motion.div
+            className="absolute inset-0"
+            style={{ ...paper, clipPath: 'inset(0 0 0 49.9%)' }}
+            exit={exitHalf('50%')}
+          />
 
           <motion.div
             className="absolute inset-0 flex flex-col items-center justify-center px-6"
@@ -63,36 +70,13 @@ export function Preloader() {
             <motion.img
               src={logoD}
               alt=""
-              className="h-9 w-auto"
-              initial={{ scale: 0.4, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ type: 'spring', stiffness: 260, damping: 16 }}
+              className="h-20 w-auto"
+              initial={{ scale: 0.2, opacity: 0, rotate: -25 }}
+              animate={{ scale: 1, opacity: 1, rotate: 0 }}
+              transition={{ type: 'spring', stiffness: 220, damping: 13 }}
             />
 
-            <h1 className="mt-6 flex overflow-hidden pb-2 font-display text-[clamp(2.25rem,8vw,4.5rem)] leading-none text-doodle-ink">
-              {NAME.split('').map((ch, i) => (
-                <motion.span
-                  key={i}
-                  className="inline-block whitespace-pre"
-                  initial={{ y: '110%' }}
-                  animate={{ y: '0%' }}
-                  transition={{ delay: 0.25 + i * 0.045, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                >
-                  {ch}
-                </motion.span>
-              ))}
-            </h1>
-
-            <motion.p
-              className="mt-3 font-doodle-script text-[26px] text-signal"
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.9, duration: 0.5 }}
-            >
-              product designer
-            </motion.p>
-
-            <div className="mt-8 flex items-center gap-3 font-mono text-[11px] tracking-[.2em] text-doodle-ink/60">
+            <div className="mt-10 flex items-center gap-3 font-mono text-[11px] tracking-[.2em] text-doodle-ink/60">
               <div className="h-px w-32 overflow-hidden bg-doodle-ink/15">
                 <motion.div
                   className="h-full origin-left bg-signal"
