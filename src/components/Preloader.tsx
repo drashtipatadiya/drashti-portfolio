@@ -5,14 +5,11 @@ import logoD from '../../used images/brand and logos/logo-d.png'
 
 const KEY = 'intro-seen'
 
-const paper = {
-  backgroundColor: 'var(--color-doodle-cream)',
-  backgroundImage: 'radial-gradient(color-mix(in srgb, var(--color-doodle-ink) 10%, transparent) 1px, transparent 1px)',
-  backgroundSize: '22px 22px',
-}
+// one flat colour, same white as the page, so the curtain opens without any tint change
+const paper = { backgroundColor: '#ffffff' }
 
 /**
- * First-visit intro: the D logo pops in on cream paper while a line fills and a counter runs
+ * First-visit intro: the D logo pops in on plain white while a line fills and a counter runs
  * to 100, then the paper splits down the middle and slides apart to reveal the page.
  */
 export function Preloader() {
