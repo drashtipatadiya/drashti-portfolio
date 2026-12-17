@@ -8,6 +8,7 @@ const label = 'block font-mono text-xs tracking-wider uppercase'
 
 export function Contact() {
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'manual'>('idle')
+  const [sendState, setSendState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   const timer = useRef<number | undefined>(undefined)
   useEffect(() => () => window.clearTimeout(timer.current), [])
 
@@ -19,6 +20,26 @@ export function Contact() {
       timer.current = window.setTimeout(() => setCopyState('idle'), 2500)
     } catch {
       setCopyState('manual')
+    }
+  }
+
+  // Send in the background (no page reload / redirect to another site) and confirm on the postcard.
+  async function send(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    if (sendState === 'sending') return
+    const form = e.currentTarget
+    setSendState('sending')
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/' + email, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form),
+      })
+      if (!res.ok) throw new Error(String(res.status))
+      form.reset()
+      setSendState('sent')
+    } catch {
+      setSendState('error')
     }
   }
 
@@ -51,9 +72,12 @@ export function Contact() {
         <form
           action={'https://formsubmit.co/' + email}
           method="post"
+          onSubmit={send}
           className="postcard relative bg-doodle-paper p-2 lg:rotate-1 transition-transform lg:focus-within:rotate-0"
         >
           <input type="hidden" name="_subject" value="New message from Drashti’s portfolio" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
           <div className="p-5 sm:p-9">
             <div className="flex items-center justify-between gap-3">
               <div>
@@ -84,8 +108,9 @@ export function Contact() {
               <textarea data-lenis-prevent onChange={e => e.currentTarget.setCustomValidity(e.currentTarget.value.trim() ? "" : "Please write a message.")} required name="message" rows={3} maxLength={900} placeholder="Tell me a little about it…" className={field + ' resize-y leading-8'} />
             </label>
             <div className="mt-6 flex flex-wrap items-center gap-4">
-              <button type="submit" className="group flex cursor-pointer items-center gap-2 bg-doodle-cobalt px-6 py-3 transition-transform active:scale-95 font-doodle-pixel text-[13px] text-doodle-cream transition-colors hover:bg-doodle-cobalt-dark">
-                Send email <PaperPlaneTilt size={18} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+              <button type="submit" disabled={sendState === 'sending'} className="group flex cursor-pointer disabled:cursor-wait disabled:opacity-70 items-center gap-2 bg-doodle-cobalt px-6 py-3 transition-transform active:scale-95 font-doodle-pixel text-[13px] text-doodle-cream transition-colors hover:bg-doodle-cobalt-dark">
+                {sendState === 'sending' ? 'Sending…' : 'Send email'}{' '}
+                <PaperPlaneTilt size={18} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
               </button>
               <button
                 type="button"
@@ -96,6 +121,14 @@ export function Contact() {
                 <span aria-live="polite">{copyState === 'copied' ? 'Copied!' : 'Copy email'}</span>
               </button>
             </div>
+            {sendState === 'sent' && (
+              <p role="status" className="mt-4 font-doodle-script text-2xl text-signal">Sent! Thank you, I’ll reply soon.</p>
+            )}
+            {sendState === 'error' && (
+              <p role="alert" className="mt-4 text-sm text-doodle-ink">
+                Couldn’t send that. Please email me directly at <a className="underline" href={'mailto:' + email}>{email}</a>.
+              </p>
+            )}
             {copyState === 'manual' && (
               <p role="status" className="mt-3 text-sm">Copy this address manually: <span className="select-all">{email}</span></p>
             )}
