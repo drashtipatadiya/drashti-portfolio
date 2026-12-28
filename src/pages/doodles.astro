@@ -1,0 +1,9 @@
+---
+/** Drashti's private doodle history. Nothing here is linked from the site, and the page itself holds no doodles: they come from /api/doodles after signing in. */
+import Base from '../layouts/Base.astro'; import '../styles/inside.css';
+---
+<Base page="doodles" title="Doodles" description="A private page." hidden>
+  <main id="main" class="inside"><section class="band" data-doodles><h1>Doodles</h1><p class="say2" data-say aria-live="polite">Opening…</p>
+    <p class="ways"><button type="button" class="pt bt" data-door hidden>email me the link</button></p><ul class="minis" data-rows></ul>
+    <p class="ways"><button type="button" class="pt bt" data-next hidden>show older ones</button><button type="button" class="quiet" data-out hidden>sign out</button></p></section></main>
+</Base>

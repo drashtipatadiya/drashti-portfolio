@@ -8,7 +8,7 @@
     "build": "npm run api && astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "api": "rolldown server/ask.ts --file api/ask.js --platform node --format esm --external @anthropic-ai/sdk && rolldown server/doodle.ts --file api/doodle.js --platform node --format esm",
+    "api": "rolldown server/ask.ts --file api/ask.js --platform node --format esm --external @anthropic-ai/sdk && rolldown server/doodle.ts --file api/doodle.js --platform node --format esm --external @vercel/blob && rolldown server/doodles.ts --file api/doodles.js --platform node --format esm --external @vercel/blob",
     "test:replies": "rolldown src/data/replies.ts --file docs/.replies.mjs --format esm && node tools/replies-test.mjs",
     "test:assistant": "npm run api && rolldown server/brain.ts --file docs/.brain.mjs --platform node --format esm && node tools/assistant-test.mjs"
   },
@@ -17,6 +17,7 @@
     "@fontsource-variable/newsreader": "^6.0.1",
     "@fontsource/courier-prime": "^6.0.0",
     "@fontsource/nothing-you-could-do": "^6.0.0",
+    "@vercel/blob": "^3.0.1",
     "astro": "^7.5.3",
     "gsap": "^3.15.1",
     "lenis": "^1.3.32",

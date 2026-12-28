@@ -9,6 +9,36 @@ const subject = (name) => `${name || "Someone"} left you a doodle (${new Intl.Da
 	second: "2-digit",
 	hour12: true
 }).format(/* @__PURE__ */ new Date())})`;
+// server/box.ts
+const PLACE = "doodles/";
+const dir = () => process.env.VERCEL ? "" : process.env.DOODLE_DIR || "";
+const hasBox = () => !!(dir() || process.env.BLOB_STORE_ID || process.env.BLOB_READ_WRITE_TOKEN);
+async function keep(name, link) {
+	if (!hasBox()) return false;
+	const at = Date.now(), id = `${1e13 - at}-${crypto.randomUUID().slice(0, 8)}`, text = JSON.stringify({
+		name,
+		at,
+		link
+	});
+	try {
+		if (dir()) {
+			const fs = await import("node:fs/promises");
+			await fs.mkdir(dir(), { recursive: true });
+			await fs.writeFile(`${dir()}/${id}.json`, text);
+			return true;
+		}
+		const { put } = await import("@vercel/blob");
+		await put(`${PLACE}${id}.json`, text, {
+			access: "private",
+			addRandomSuffix: false,
+			contentType: "application/json"
+		});
+		return true;
+	} catch (e) {
+		console.error("box: not kept", e instanceof Error ? e.name : "");
+		return false;
+	}
+}
 // src/data/site.ts
 const site = {
 	name: "Drashti Patadiya",
@@ -85,12 +115,12 @@ const reply = (body, status = 200) => Response.json(body, {
 	headers: { "cache-control": "no-store" }
 });
 // server/doodle.ts
-/** POST /api/doodle: a drawing from the sheet at the end of every page, emailed to Drashti as a picture. Needs RESEND_API_KEY; without it the page uses FormSubmit instead. */
+/** POST /api/doodle: a drawing from the sheet at the end of every page, emailed to Drashti as a picture. It is kept in the private box (box.ts) and emailed through Resend. `mailed: false` tells the page to send the email through FormSubmit instead. */
 const perPerson = brake([4, 6e4], [25, 36e5]);
 const everyone = brake([90, 36e5]);
 async function POST(request) {
 	if (!ours(request)) return reply({ error: "origin" }, 403);
-	if (!ready()) return reply({ error: "off" }, 503);
+	if (!ready() && !hasBox()) return reply({ error: "off" }, 503);
 	let b = null;
 	try {
 		const raw = await request.text();
@@ -99,10 +129,14 @@ async function POST(request) {
 	if (!b || b.trap || typeof b.png !== "string" || !/^iVBORw0KGgo[A-Za-z0-9+/]+=*$/.test(b.png)) return reply({ error: "picture" }, 400);
 	if (perPerson(request.headers.get("x-real-ip") ?? "someone") || everyone("all")) return reply({ error: "slow down" }, 429);
 	const name = clean(b.name, 60) || "Someone", code = typeof b.link === "string" && /^[\w-]{1,9000}$/.test(b.link) ? b.link : "";
-	const ok = await send("Portfolio doodle", subject(name), `${name} drew something for you. The picture is attached.${code ? `\n\nWatch it being drawn:\n${request.headers.get("origin")}/doodle#${code}` : ""}`, void 0, [{
+	const kept = !!code && await keep(name, code), from = request.headers.get("origin");
+	const mailed = await send("Portfolio doodle", subject(name), `${name} drew something for you. The picture is attached.${kept ? `\n\nAll your doodles, only for you:\n${from}/doodles` : code ? `\n\nWatch it being drawn:\n${from}/doodle#${code}` : ""}`, void 0, [{
 		filename: "doodle.png",
 		content: b.png
 	}]);
-	return reply(ok ? { ok } : { error: "mail" }, ok ? 200 : 502);
+	return reply(kept || mailed ? {
+		ok: true,
+		mailed
+	} : { error: "mail" }, kept || mailed ? 200 : 502);
 }
 export { POST };
