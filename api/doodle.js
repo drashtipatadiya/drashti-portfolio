@@ -1,3 +1,4 @@
+import { createHash, createHmac } from "node:crypto";
 // src/scripts/ink.ts
 /** its own subject for every email, or Gmail stacks them all in one conversation */
 const subject = (name) => `${name || "Someone"} left you a doodle (${new Intl.DateTimeFormat("en-GB", {
@@ -39,6 +40,17 @@ async function keep(name, link) {
 		return false;
 	}
 }
+// server/door.ts
+/** Who may open the box. There is no password: a link that only works for a while is emailed to Drashti's own address and nowhere else. Opening it signs that browser in for 30 days. */
+const secret = () => process.env.DOODLE_SECRET || process.env.RESEND_API_KEY || "";
+const sign = (kind, until) => createHmac("sha256", createHash("sha256").update(`doodle box ${secret()}`).digest()).update(`${kind} ${until}`).digest("base64url");
+/** kind: 'in' for the emailed link, 'me' for the signed-in browser. One can't be used as the other */
+const pass = (kind, ms) => {
+	const until = String(Date.now() + ms);
+	return `${until}.${sign(kind, until)}`;
+};
+/** the link always points at the real site, whatever the request says */
+const home = (r) => process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : r.headers.get("origin");
 // src/data/site.ts
 const site = {
 	name: "Drashti Patadiya",
@@ -130,7 +142,7 @@ async function POST(request) {
 	if (perPerson(request.headers.get("x-real-ip") ?? "someone") || everyone("all")) return reply({ error: "slow down" }, 429);
 	const name = clean(b.name, 60) || "Someone", code = typeof b.link === "string" && /^[\w-]{1,9000}$/.test(b.link) ? b.link : "";
 	const kept = !!code && await keep(name, code), from = request.headers.get("origin");
-	const mailed = await send("Portfolio doodle", subject(name), `${name} drew something for you. The picture is attached.${kept ? `\n\nAll your doodles, only for you:\n${from}/doodles` : code ? `\n\nWatch it being drawn:\n${from}/doodle#${code}` : ""}`, void 0, [{
+	const mailed = await send("Portfolio doodle", subject(name), `${name} drew something for you. The picture is attached.${kept && ready() ? `\n\nAll your doodles, only for you. This link works for a day, so don’t forward this email:\n${home(request)}/doodles#in=${pass("in", 864e5)}` : code ? `\n\nWatch it being drawn:\n${from}/doodle#${code}` : ""}`, void 0, [{
 		filename: "doodle.png",
 		content: b.png
 	}]);

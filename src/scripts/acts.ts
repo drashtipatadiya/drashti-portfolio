@@ -12,7 +12,6 @@ export function acts(signal: AbortSignal) {
   // home: the first line of the letter, typed for you
   let typing: gsap.core.Tween | undefined; click('start', (b) => { const m = document.querySelector<HTMLTextAreaElement>('#msg'); if (!m || m.closest('.done')) return; document.querySelector<HTMLInputElement>('.mail [name=topic]')!.value = b.dataset.topic!; const t = b.dataset.text!, s = { n: 0 }; typing?.kill(); typing = gsap.to(s, { n: t.length, duration: t.length * .035, ease: 'none', onUpdate: () => { m.value = t.slice(0, Math.round(s.n)); } }); });
   // about: the photo starts as a drawing, once, by itself
-  const drawn = document.querySelector<HTMLElement>('.drawn'); if (drawn) gsap.fromTo(drawn, { '--cut': '0%' }, { '--cut': '100%', duration: 2.4, delay: 1, ease: 'power2.inOut' });
   // about: the slider is the font weight, as on the first screen. Room is kept for the tallest setting, so nothing below moves
   const heavy = document.querySelector<HTMLElement>('.heavy'); if (heavy) { slide('weight', (v) => heavy.style.setProperty('--w', String(v))); const room = () => { const now = heavy.style.getPropertyValue('--w'); heavy.style.minHeight = ''; let h = 0; for (const w of [200, 400, 600, 800]) { heavy.style.setProperty('--w', String(w)); h = Math.max(h, heavy.offsetHeight); } heavy.style.setProperty('--w', now || '400'); heavy.style.minHeight = `${h}px`; }; document.fonts.ready.then(room); addEventListener('resize', room, o); }
   // the focus ring is for the keyboard, not for a drag with the mouse

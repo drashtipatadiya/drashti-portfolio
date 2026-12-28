@@ -38,7 +38,7 @@ async function look(after, limit = 24) {
 	};
 }
 // server/door.ts
-/** Who may open the box. There is no password: a link that works for 15 minutes is emailed to Drashti's own address and nowhere else. Opening it signs that browser in for 30 days. */
+/** Who may open the box. There is no password: a link that only works for a while is emailed to Drashti's own address and nowhere else. Opening it signs that browser in for 30 days. */
 const secret = () => process.env.DOODLE_SECRET || process.env.RESEND_API_KEY || "";
 const COOKIE = "doodles";
 const hasDoor = () => !!process.env.RESEND_API_KEY;
