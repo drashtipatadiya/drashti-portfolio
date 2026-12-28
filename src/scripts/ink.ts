@@ -16,6 +16,12 @@ export function paint(c: CanvasRenderingContext2D, s: Stroke, ink = INKS[0]) {
   else { if (s.t === 3) c.globalCompositeOperation = 'destination-out'; c.lineWidth = s.t === 3 ? 32 : 8; c.beginPath(); c.moveTo(s.p[0], s.p[1]); along(s.p, 2, (x, y) => c.lineTo(x + .01, y)); c.stroke(); }
   c.restore();
 }
+/** only the part of the sheet that was drawn on, with some paper around it */
+export function trim(d: Doodle): Doodle {
+  let l = 1e9, t = 1e9, r = -1e9, b = -1e9; for (const s of d.s) if (s.t !== 3) for (let i = 0; i < s.p.length; i += 2) { l = Math.min(l, s.p[i]); r = Math.max(r, s.p[i]); t = Math.min(t, s.p[i + 1]); b = Math.max(b, s.p[i + 1]); }
+  if (l > r) return d; const w = Math.round(Math.max(r - l + 72, 300)), h = Math.round(Math.max(b - t + 72, 200)), x = Math.round((l + r - w) / 2), y = Math.round((t + b - h) / 2);
+  return { w, h, s: d.s.map((s) => ({ ...s, p: s.p.map((v, i) => v - (i % 2 ? y : x)) })) };
+}
 const pipe = async (b: Uint8Array<ArrayBuffer>, by: CompressionStream | DecompressionStream) => new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(by)).arrayBuffer());
 /** the drawing as a short text for a link. Very long drawings lose a few points, not lines */
 export async function pack(d: Doodle, most = 7000): Promise<string> {
