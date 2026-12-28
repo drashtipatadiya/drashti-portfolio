@@ -1,0 +1,15 @@
+.pop { position: relative; width: 100%; aspect-ratio: 1.12; container-type: inline-size; }
+.real, .blue { position: absolute; inset: 0; } .real { isolation: isolate; }
+.blue { background: linear-gradient(90deg, #ffffff17 1px, #0000 1px) center / 24px 24px, linear-gradient(#ffffff17 1px, #0000 1px) center / 24px 24px, #111111; clip-path: circle(0px at 50% 50%); pointer-events: none; } .under .blue { background: #111111; }
+.scr { position: absolute; border-radius: 11.5% / 5.3%; overflow: clip; } .real .scr { box-shadow: 0 0 0 1px #1111111a, 0 14px 30px #1111112e; background: #fff; } .scr.web { border-radius: 8px; }
+.scr img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* the live layer: drawn, so it is sharp at any size */
+.in, .live, .tone { position: absolute; inset: 0; width: 100%; height: 100%; } .live { font-family: Inter, 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; fill: #111; } .tone { mix-blend-mode: color; opacity: 0; }
+.live :is(.tap, .way, .pin, .card, .slot, .aura, .beam, .flow, .pick, .best, .drop, .love, .bit, .heart) { opacity: 0; } .mo .live :is(.way, .pin, .card, .flow, .drop) { opacity: 1; }
+.wire { position: absolute; inset: 0; width: 100%; height: 100%; background: #111111; fill: none; stroke: #ffffffb8; stroke-width: 1.6; } .web .wire { stroke-width: 1.2; } .wire .t { stroke: #ffffff52; } .wire .f { fill: #ffffff6b; stroke: none; } symbol { overflow: visible; }
+.blue .scr { box-shadow: inset 0 0 0 1px #fff; } .blue .scr::after { content: ''; position: absolute; inset: 0; border: 1.5px solid #fff; border-radius: inherit; }
+/* the finished picture is painted over the wireframe from the top down */
+.real .wire { clip-path: inset(100% 0 0 0); }
+.blue .n { position: absolute; color: #ffc34d; font-size: clamp(13px, 3.1cqw, 16px); line-height: 1.2; white-space: nowrap; }
+.under .pop { z-index: 41; }
+.blue:not([style*=clip]) { visibility: hidden; }

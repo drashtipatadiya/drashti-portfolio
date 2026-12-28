@@ -1,0 +1,7 @@
+---
+/** Screens on one long strip, folded like a map. Drag it, swipe it, or use the arrow keys. */
+import { Image } from 'astro:assets';
+interface Props { items: { img: ImageMetadata; name: string; alt: string }[]; label: string; kind?: string }
+const { items, label } = Astro.props;
+---
+<div class="fold" data-fold tabindex="0" role="region" aria-label={label}><ul style={`--n:${items.length}`}>{items.map(({ img, name, alt }) => <li><Image src={img} alt={alt} width={Math.min(img.width, 440)} quality={86} loading="lazy" draggable="false" /><span>{name}</span></li>)}</ul></div>

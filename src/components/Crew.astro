@@ -1,0 +1,20 @@
+---
+/** Tools and one music app as little app icons with eyes on top and stubby feet. crew.ts walks them around the page. */
+const rays = Array.from({ length: 11 }, (_, i) => { const a = i / 11 * Math.PI * 2 - 1.57, r = i % 2 ? 8.6 : 9.6; return `M20 25L${(20 + Math.cos(a) * r).toFixed(1)} ${(25 + Math.sin(a) * r).toFixed(1)}`; }).join('');
+const crew = [
+  { id: 'figma', c: '#ffffff', f: '#a259ff', says: 'auto layout, please|shift + A|who detached this?' },
+  { id: 'spotify', c: '#1ed760', f: '#14a548', says: 'one more song|this one’s on repeat|who hit skip?' },
+  { id: 'claude', c: '#d97757', f: '#b85c3f', says: 'need a hand?|just passing by|hmm, let me think' },
+  { id: 'framer', c: '#0055ff', f: '#003fc2', says: 'ship it?|weeee|publish!' },
+  { id: 'ai', c: '#e39a00', f: '#b87b00', says: 'beep|only when asked|sparkle sparkle' },
+  { id: 'adobe', c: '#fa0f00', f: '#c00b00', says: 'save as, again|final_v8|ctrl + S' },
+];
+---
+<div class="crew" aria-hidden="true" data-crew>{crew.map((c) => <div data-says={c.says}><p></p><svg viewBox="0 0 40 44"><ellipse class="foot-l" cx="13" cy="40.500" rx="5.200" ry="3.400" fill={c.f} /><ellipse class="foot-l" cx="27" cy="40.500" rx="5.200" ry="3.400" fill={c.f} /><g class="bod"><rect x="4" y="9" width="32" height="31" rx="9.500" fill={c.c} stroke="#11111124" />
+  {c.id === 'figma' && <g transform="translate(13.700 15.500) scale(.335)"><path fill="#1ABCFE" d="M19 28.500a9.500 9.500 0 1 1 19 0 9.500 9.500 0 0 1-19 0z" /><path fill="#0ACF83" d="M0 47.500A9.500 9.500 0 0 1 9.500 38H19v9.500a9.500 9.500 0 1 1-19 0z" /><path fill="#FF7262" d="M19 0v19h9.500a9.500 9.500 0 1 0 0-19H19z" /><path fill="#F24E1E" d="M0 9.500A9.500 9.500 0 0 0 9.500 19H19V0H9.500A9.500 9.500 0 0 0 0 9.500z" /><path fill="#A259FF" d="M0 28.500A9.500 9.500 0 0 0 9.500 38H19V19H9.500A9.500 9.500 0 0 0 0 28.500z" /></g>}
+  {c.id === 'claude' && <path d={rays} stroke="#fff" stroke-width="2.700" stroke-linecap="round" />}
+  {c.id === 'framer' && <path fill="#fff" transform="translate(11 16.500) scale(.750)" d="M4 0h16v8h-8zM4 8h8l8 8H4zM4 16h8v8z" />}
+  {c.id === 'ai' && <path fill="#fff" d="M20 15.500C21 22 23 24 29.500 25 23 26 21 28 20 34.500 19 28 17 26 10.500 25 17 24 19 22 20 15.500Z" />}
+  {c.id === 'spotify' && <g fill="none" stroke="#111" stroke-linecap="round"><path d="M10.500 21.200C16.800 19.300 24.300 20 30 23.200" stroke-width="3.100" /><path d="M11.500 26.700C17 25.200 23.300 25.900 28.300 28.700" stroke-width="2.600" /><path d="M12.500 31.700C17.200 30.500 22.400 31.100 26.700 33.500" stroke-width="2.200" /></g>}
+  {c.id === 'adobe' && <path fill="#fff" transform="translate(11 16.500) scale(.750)" d="M13.966 22.624l-1.690-4.281H8.122l3.892-9.144 5.662 13.425zM8.884 1.376H0v21.248zm15.116 0h-8.884L24 22.624Z" />}
+  <g class="eyes">{[13.5, 26.5].map((x) => <><circle class="eye" cx={x} cy="8.500" r="5.600" /><circle class="pup" cx={x} cy="8.500" r="2.700" /></>)}</g></g></svg></div>)}</div>

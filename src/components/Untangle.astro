@@ -1,0 +1,9 @@
+---
+/** What hurts and what fixes it are two halves of one torn strip. They fit. */
+interface Props { rows: [string, string][]; left?: string; right?: string }
+const { rows, left, right } = Astro.props; const A = 14, N = 9;
+const cut = (k: number) => { let s = (k + 3) * 9973; const r = () => (s = s * 16807 % 2147483647) / 2147483647; r(); const d = Array.from({ length: N + 1 }, (_, i) => [((i + (i % N ? (r() - .5) * .7 : 0)) / N * 100).toFixed(1), (r() * A).toFixed(1)]);
+  return [`polygon(0 0,${d.map(([y, x]) => `calc(100% - ${(A - +x).toFixed(1)}px) ${y}%`).join(',')},0 100%)`, `polygon(${d.map(([y, x]) => `${x}px ${y}%`).join(',')},100% 100%,100% 0)`]; };
+---
+<div class="halves">{left && <p class="ends type" aria-hidden="true"><span>{left}</span><span>{right}</span></p>}
+  <ol>{rows.map(([a, b], i) => { const [l, r] = cut(i); return <li data-halves><h3><i style={`clip-path:${l}`}></i>{a}</h3><p><i style={`clip-path:${r}`}></i>{b}</p></li>; })}</ol></div>

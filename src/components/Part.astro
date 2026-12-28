@@ -1,0 +1,8 @@
+---
+/** A working part that sits inside a sentence. `under` turns the section inside out, the others do a job of their own. */
+interface Props { kind: 'under' | 'button' | 'slider'; label: string; act?: string; min?: number; max?: number; value?: number; c?: string; class?: string }
+const { kind, label, act, min = 0, max = 100, value = 0, c, class: cls } = Astro.props; const style = c ? `--pc:${c}` : undefined;
+---
+{kind === 'under' ? <button type="button" class:list={['pt sw', cls]} role="switch" aria-checked="false" aria-label={label} data-act={act} data-under={act ? undefined : true}><i></i></button>
+: kind === 'slider' ? <input type="range" class:list={['pt rg', cls]} data-act={act} min={min} max={max} value={value} aria-label={label} style={`--at:${(value - min) / (max - min)};${style ?? ''}`} />
+: <button type="button" class:list={['pt bt', cls]} data-act={act} style={style}>{label}</button>}

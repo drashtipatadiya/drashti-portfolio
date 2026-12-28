@@ -1,0 +1,4 @@
+---
+import Pen from './Pen.astro'; interface Props { href: string; [k: string]: any } const { href, class: cls, ...rest } = Astro.props;
+---
+<a href={href} class:list={['lnk', cls]} {...rest}><slot /><Pen /></a>

@@ -1,0 +1,9 @@
+/* the résumé, laid out like the PDF: name in the middle, a line under every heading, dates on the right */
+.cv-top { display: flex; justify-content: space-between; align-items: center; gap: 14px 24px; max-width: 780px; margin: 0 auto 30px; } .cv-top .bt { flex: none; }
+.cv header { text-align: center; } .cv header p { font-style: italic; margin-top: 4px; } .cv header ul { justify-content: center; gap: 4px 22px; }
+.cv section { border-top: 0; padding-top: 0; margin-top: 30px; } .cv h2 { font-size: 18px; padding-bottom: 6px; margin-bottom: 12px; border-bottom: 1px solid #11111159; }
+.cv section > p + p { margin-top: 8px; } .job + .job { margin-top: 22px; } .cv h3 { display: flex; flex-wrap: wrap; gap: 0 .35em; margin-bottom: 8px; } .cv h3 time { margin-left: auto; font: italic 400 14px/1.7 News, serif; color: var(--soft); } .soft { color: var(--soft); }
+.dots { display: grid; gap: 7px; } .dots li { position: relative; padding-left: 18px; } .dots li::before { content: ''; position: absolute; left: 2px; top: .52em; border: solid transparent; border-width: 3.5px 0 3.5px 6px; border-left-color: var(--ink); } .cv.skim :is(h3, h3 time) { color: #7a827f; }
+@media (max-width: 820px) { .cv-top { max-width: none; margin-inline: 20px; } }
+@media (max-width: 640px) { .cv-top { flex-wrap: nowrap; gap: 8px; } .cv-top p span { display: none; } .cv-top .bt { font-size: 13.5px; padding-inline: 11px; white-space: nowrap; } .cv-top .dl { gap: 6px; } .cv h3 time { margin-left: 0; width: 100%; } }
+@media print { .cv-top { display: none; } }

@@ -1,0 +1,5 @@
+---
+/** A user flow, walked with a pen. */
+interface Props { steps: string[] } const { steps } = Astro.props;
+---
+<ol class="flow" data-flow>{steps.map((s, i) => <li><span>{s}</span>{i < steps.length - 1 && <svg viewBox="0 0 44 16" aria-hidden="true"><path d={i % 2 ? 'M2 10C12 3 26 4 41 9M41 9L33 4M41 9L32 14' : 'M2 6C14 13 27 12 41 8M41 8L32 3M41 8L34 14'} /></svg>}</li>)}</ol>

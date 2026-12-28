@@ -1,0 +1,12 @@
+---
+import Untangle from '../components/Untangle.astro'; import Flow from '../components/Flow.astro'; import Print from '../components/Print.astro'; import Chips from '../components/Chips.astro';
+import cover from '../assets/work/cr-cover.webp'; import home from '../assets/work/cr-home.webp'; import templates from '../assets/work/cr-templates.webp';
+---
+<Print src={cover} alt="A laptop on a ledge in a patch of light, showing the Craftresume home page." class="wide" sizes="94vw" />
+<section class="band persona">
+  <div><h2 class="say">Sneha, 26, is looking for a better job.</h2><p class="tell">She’s my persona: a marketing executive in Pune, fighting with margins when she should be applying. She wants something clean and quick that shows her the page as she goes.</p></div>
+  <Untangle rows={[['Unsure about ATS-friendly formatting', 'Know the resume passes ATS filters'], ['Difficult to update the layout', 'Update her resume quickly'], ['Tools with too many unnecessary features', 'Export a clean, professional resume']]} left="What hurts" right="What she wants" />
+</section>
+<section class="band"><h2 class="say">No detours. Straight to a finished resume.</h2><Flow steps={['Log in', 'Home', 'Templates', 'Add details', 'Preview', 'Dashboard']} /></section>
+<section class="band pages"><Print src={home} alt="Craftresume home page: Get dream jobs with our AI powered resume builder." caption="Home. An AI writer helps find the words." sizes="(max-width: 760px) 92vw, 46vw" /><Print src={templates} alt="Craftresume templates page with three resume templates." caption="Templates. Pick one, then make it yours." sizes="(max-width: 760px) 92vw, 60vw" /></section>
+<section class="band"><Chips face="Poppins" stack="Poppins, 'Segoe UI', sans-serif" colours={[['#2EB8AA', 'Teal'], ['#9966CC', 'Purple'], ['#7082DB', 'Accent blue'], ['#959595', 'Grey'], ['#000000', 'Dark'], ['#FFFFFF', 'Light']]} /></section>

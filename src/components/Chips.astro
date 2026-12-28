@@ -1,0 +1,6 @@
+---
+/** Colour and type, straight from the project's own style guide. */
+interface Props { colours: [string, string][]; face: string; stack: string }
+const { colours, face, stack } = Astro.props;
+---
+<div class="chips"><p class="face" style={`font-family:${stack}`}>{face}</p><ul data-chips>{colours.map(([c, n]) => <li><i style={`background:${c}`}></i><span>{n && <b>{n}</b>}{c}</span></li>)}</ul></div>

@@ -1,0 +1,15 @@
+---
+import { Image } from 'astro:assets';
+import Print from '../components/Print.astro';
+const pics = import.meta.glob<{ default: ImageMetadata }>('../assets/work/ro-*.webp', { eager: true }); const p = (n: string) => pics[`../assets/work/ro-${n}.webp`].default;
+---
+<section class="band split pack-row">
+  <div class="pack" data-pack role="slider" tabindex="0" aria-label="Turn the coffee pack" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="-28"><div class="box"><Image src={p('front')} alt="Front of the light roast pack: the Roast logo and a bean carrying a cup" class="f" /><Image src={p('back')} alt="Back of the pack: why Roast, roast level and brewing guide" class="b" /><Image src={p('side')} alt="" class="r" /><Image src={p('side')} alt="" class="l" /><i class="t"></i></div></div>
+  <div><h2 class="say">Go on, turn the pack.</h2><p class="tell">Navy is light, yellow is medium, brown is dark. The front introduces the bean, the back tells you how to brew it.</p></div>
+</section>
+<section class="band split flip"><div><h2 class="say">Everyone here is a bean.</h2><p class="tell">I drew a whole cast of them. They pour, sip and lounge on the packs, the pattern and the stickers.</p></div><Print src={p('beans-cut')} alt="Three Roast packs tipping out coffee beans next to a cup of black coffee." bare sizes="(max-width: 760px) 92vw, 46vw" /></section>
+<Print src={p('pattern')} alt="Pattern of beans, cups, kettles and coffee machines drawn in line." class="full" sizes="100vw" />
+<section class="band trio"><Print src={p('pour')} alt="Coffee poured from a glass pot next to the navy pack." sizes="(max-width: 760px) 92vw, 30vw" /><Print src={p('carry')} alt="A hand carrying the navy, yellow and brown packs." sizes="(max-width: 760px) 92vw, 30vw" /><Print src={p('cheers')} alt="Two glasses of coffee raised above the yellow pack." sizes="(max-width: 760px) 92vw, 30vw" /></section>
+<section class="band split"><ul class="splats">{[['navy', '#061C43'], ['yellow', '#F0AD07'], ['brown', '#3E1900'], ['cream', '#F3E7DF'], ['white', '#FFFFFF']].map(([n, c]) => <li data-hang><Image src={p(`splat-${n}`)} alt="" width={420} quality={88} /><span>{c}</span></li>)}</ul><div><h2 class="say">Even the palette got spilled.</h2><p class="tell">Bricolage Grotesque does the shouting. DM Sans keeps the small print calm.</p></div></section>
+<Print src={p('pack')} alt="The dark roast pack standing in a pile of coffee beans." class="wide" sizes="94vw" />
+<section class="band duo"><Print src={p('cards')} alt="Roast business cards and a loyalty card on a bed of coffee beans." sizes="(max-width: 760px) 92vw, 58vw" /><Print src={p('stickers')} alt="White bean stickers over a coffee machine." sizes="(max-width: 760px) 92vw, 34vw" /></section>

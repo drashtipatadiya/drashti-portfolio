@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import Untangle from '../components/Untangle.astro'; import Rail from '../components/Rail.astro'; import Flow from '../components/Flow.astro'; import Print from '../components/Print.astro'; import Part from '../components/Part.astro';
+import cover from '../assets/work/ev-cover.webp';
+const pics = import.meta.glob<{ default: ImageMetadata }>('../assets/work/ev-*.webp', { eager: true }); const p = (n: string) => pics[`../assets/work/ev-${n}.webp`].default;
+const drivers = [
+  { name: 'Rahul, 28', who: 'Software engineer in Ahmedabad. Drives a Tata Nexon EV.', day: 'Commutes every day, gets away at weekends, and depends on public chargers for both.', hurts: ['Can’t tell if a charger is free or taken', 'Loses time hopping between apps'], wants: ['The nearest charger, quickly', 'To know it’s free before he sets off'] },
+  { name: 'Anita, 54', who: 'Vehicle operations manager in Surat. Drives an MG ZS EV.', day: 'Plans charging for a whole fleet of delivery vehicles, so one bad stop delays everyone.', hurts: ['Stations that are full, or suddenly out of order', 'Station details that turn out wrong'], wants: ['Fast chargers she can rely on', 'To compare what each one costs'] },
+];
+const rows: [string, string][] = [
+  ['Hard to find nearby stations', 'A map-first home with search, filters and saved stations, so the nearest options show up straight away.'],
+  ['No idea if a charger is free', 'Every charger carries a status, available, in use or offline, with a count at the top of each station.'],
+  ['Hard to compare options', 'Charger cards put power, price and connector type side by side, so a choice takes seconds.'],
+  ['Too many apps', 'Find, reserve, charge and pay in one app, with a wallet and transaction history built in.'],
+  ['Hard for first-time owners', 'Vehicle setup during onboarding, a dedicated connector step in booking, and a guided scan, plug-in and charge flow.'],
+  ['Surprises at the end', 'A summary before payment, a confirmation after it, a record in transactions, and easy cancellation.'],
+];
+const pairs = [
+  ['home', 'Home', 'Map first. Search and filters sit on top, nearby stations right on the map.'],
+  ['station', 'Station detail', 'Tabs for overview, chargers, amenities and reviews, with clear Navigate and Reserve actions.'],
+  ['time', 'Date & time', 'A day scroller and a slot grid make picking a time a two-tap job.'],
+];
+const calls = [
+  { img: 'chargers', alt: 'Station page: three chargers available, two in use, one offline', ring: [66, 62.5, 33, 4.5], h: 'Is it free? That comes first.', t: 'Three available, two in use, one offline. The count sits above the list, and every charger wears its own status. You know if it’s worth the drive before you start the car.' },
+  { img: 'filters', alt: 'Filters with vehicles, connector types and charging speeds', ring: [47, 59, 49, 13], h: 'Your car is a filter.', t: 'Tap your car and you’re halfway there. Every connector is drawn as well as named, because not everyone knows their CCS2 from their CHAdeMO.' },
+  { img: 'amenities', alt: 'Amenities: parking, free wifi, cafe, restroom, store and security', ring: [50, 71, 52, 15], h: 'You’ll be waiting, so where?', t: 'Charging takes a while. Parking, wifi, a cafe, a restroom: the station page tells you what you’ll do with that time.' },
+];
+const yes = ['Drive there', 'or reserve it first', 'Pick your car', 'Pick a time'], no = ['See when it frees up', 'Ask for a ping', 'or find another station'];
+---
+<Print src={cover} alt="Five EV Finder screens: a station with its chargers, the welcome screen, sign-in, choosing a time slot and the map." class="wide framed" sizes="94vw" />
+<section class="band drivers"><h2 class="say">Two drivers, two very different days.</h2>
+  <ul>{drivers.map((d) => <li data-tag><i class="hole" aria-hidden="true"></i><h3>{d.name}</h3><p class="type">{d.who}</p><p>{d.day}</p><dl><div><dt>What hurts</dt>{d.hurts.map((x) => <dd>{x}</dd>)}</div><div><dt>What helps</dt>{d.wants.map((x) => <dd>{x}</dd>)}</div></dl></li>)}</ul>
+  <div class="ask"><p class="tell">They’re my personas. One plans for a car, the other for a fleet, and both get stuck on the same thing. So this was my question:</p><p class="hand" data-write>Can a charging stop feel certain before you leave home?</p></div></section>
+<section class="band"><h2 class="say">People told me what hurts. I went down the list.</h2><Untangle rows={rows} left="What hurt" right="What I did about it" /></section>
+<section class="band"><h2 class="say">From “where can I charge?” to “charged”, in one go.</h2><Flow steps={['Search station', 'View details', 'Reserve', 'Select vehicle', 'Select time slot', 'Payment', 'Review booking', 'Confirm', 'Active charging', 'Charging summary']} />
+  <div class="fork" data-fork><h3>But what if I look, and a charger <span class="nb">is <Part kind="button" act="free" label="not free" />?</span></h3><div><ol data-no>{no.map((s) => <li>{s}</li>)}</ol><ol data-yes aria-hidden="true">{yes.map((s) => <li>{s}</li>)}</ol></div><p class="tell">A full station is where most plans fall apart, so that path got as much care as the happy one.</p></div></section>
+<section class="band develop" data-develop>
+  <div class="intro"><h2 class="say">Grey first, colour later.</h2><p class="tell">Every screen starts grey, so I can’t hide a weak layout behind a pretty button. The colour comes when it works without it.</p></div>
+  <ul>{pairs.map(([k, name, text]) => <li><div class="pair"><Image src={p(`lo-${k}`)} alt={`${name}, grayscale wireframe`} width={362} quality={88} /><Image src={p(`hi-${k}`)} alt={`${name}, finished screen`} width={362} quality={88} class="hi" /></div><h3>{name}</h3><p>{text}</p></li>)}</ul>
+  <label class="slide"><span>Wireframe</span><input type="range" min="0" max="100" value="100" aria-label="Finish the wireframes" /><span>Finished</span></label>
+</section>
+<section class="band gone"><div><h2 class="say">And one thing I took out.</h2><p class="tell">The wireframe asked how long you want to charge. The finished screen doesn’t. That’s one question less, and room for a button if you want to start right away.</p></div><div class="swap"><p class="strike"><span data-strike>30 min &nbsp; 1 hr &nbsp; 1.5 hr &nbsp; 2 hr</span></p><p class="hand" data-write>Charge now</p></div></section>
+<section class="band calls" data-calls><h2 class="say">Three decisions I’d make again.</h2><div class="phone" aria-hidden="true">{calls.map((c) => <div><Image src={p(c.img)} alt="" width={490} quality={88} /><svg viewBox="0 0 100 100" preserveAspectRatio="none"><ellipse cx={c.ring[0]} cy={c.ring[1]} rx={c.ring[2]} ry={c.ring[3]} /></svg></div>)}</div>
+  <ol>{calls.map((c) => <li><Image src={p(c.img)} alt={c.alt} width={490} quality={88} class="own" /><div><h3>{c.h}</h3><p class="tell">{c.t}</p></div></li>)}</ol></section>
+<Rail label="EV Finder screens" items={[
+  { img: p('welcome'), name: 'Welcome', alt: 'Welcome screen with a car charging at dusk' }, { img: p('login'), name: 'Login', alt: 'Login with a phone number or a social account' }, { img: p('model'), name: 'Vehicle setup', alt: 'Choosing a vehicle model during onboarding' },
+  { img: p('home'), name: 'Home', alt: 'Map with nearby stations and a card for the closest one' }, { img: p('search'), name: 'Search', alt: 'Search with recent stations and how many chargers are free' }, { img: p('filters'), name: 'Filters', alt: 'Filters for vehicle, connector type and charging speed' },
+  { img: p('chargers'), name: 'Chargers', alt: 'Station page listing each charger with its status, power and price' }, { img: p('amenities'), name: 'Amenities', alt: 'Station page showing parking, wifi, cafe and more' }, { img: p('reviews'), name: 'Reviews', alt: 'Station page with reviews from other drivers' }, { img: p('saved'), name: 'Saved', alt: 'Saved stations with direction and reserve buttons' },
+]} />

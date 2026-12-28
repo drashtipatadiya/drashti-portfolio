@@ -1,0 +1,5 @@
+---
+import { site } from '../data/site'; import Doodle from './Doodle.astro';
+---
+<footer class="foot"><Doodle />
+<p>© 2026 Drashti Patadiya. Designed by me, with a lot of coffee.</p>{Object.entries(site.links).map(([k, v]) => <a href={v} target="_blank" rel="me noopener">{k}</a>)}</footer>

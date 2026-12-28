@@ -1,0 +1,8 @@
+// node tools/films/render.mjs <film> <out.mp4> [frames for a contact sheet]. Needs Chrome, ffmpeg and playwright-core (PW = its path).
+import { spawn } from 'node:child_process'; import { pathToFileURL } from 'node:url';
+const { chromium } = await import(process.env.PW ? pathToFileURL(process.env.PW).href : 'playwright-core'); const [id, out, sheet] = process.argv.slice(2), FPS = 60;
+const b = await chromium.launch({ channel: 'chrome', args: ['--allow-file-access-from-files', '--use-angle=d3d11', '--enable-gpu'] }), p = await b.newPage({ viewport: { width: 1600, height: 900 } }); p.on('pageerror', (e) => console.log('ERR', e.message));
+await p.goto(new URL(`films.html?f=${id}`, import.meta.url).href); await p.evaluate(() => window.ready); const len = await p.evaluate(() => window.LEN), n = sheet ? +sheet : len * FPS;
+const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', String(FPS), '-i', '-', ...(sheet ? ['-vf', 'scale=460:-1,tile=4x5:padding=4', '-frames:v', '1'] : ['-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-threads', '3', '-movflags', '+faststart']), out], { stdio: ['pipe', 'inherit', 'inherit'] });
+for (let i = 0; i < n; i++) { await p.evaluate((t) => { window.at(t); return new Promise((r) => requestAnimationFrame(() => r())); }, i / n * len); const f = await p.screenshot({ type: 'jpeg', quality: 96 }); if (!ff.stdin.write(f)) await new Promise((r) => ff.stdin.once('drain', r)); }
+ff.stdin.end(); await new Promise((r) => ff.on('close', r)); await b.close(); console.log(id, n, 'frames');

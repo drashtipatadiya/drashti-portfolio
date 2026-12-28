@@ -1,0 +1,2 @@
+import sharp from 'sharp';const n=['ev','veloura','resume','roast','ui','d'];const c=[];let i=0;for(const f of n){const b=await sharp(`tools/silhouettes/${f}.svg`).resize(560,430,{fit:'contain',background:'#fff'}).png().toBuffer();c.push({input:b,left:(i%3)*580+10,top:(i/3|0)*450+10});i++}
+await sharp({create:{width:1750,height:910,channels:3,background:'#ccc'}}).composite(c).jpeg().toFile(process.argv[2]);

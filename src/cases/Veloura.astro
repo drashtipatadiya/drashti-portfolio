@@ -1,0 +1,15 @@
+---
+import Untangle from '../components/Untangle.astro'; import Rail from '../components/Rail.astro'; import Flow from '../components/Flow.astro'; import Print from '../components/Print.astro'; import Chips from '../components/Chips.astro';
+import cover from '../assets/work/ve-cover.webp'; import layers from '../assets/work/ve-layers-cut.webp'; import home from '../assets/work/ve-home.webp'; import explore from '../assets/work/ve-explore.webp'; import salon from '../assets/work/ve-salon.webp'; import services from '../assets/work/ve-services.webp'; import account from '../assets/work/ve-account.webp';
+---
+<Print src={cover} alt="A hand holding a phone with the Veloura home screen: services, recommended salons and recently viewed." class="wide" sizes="94vw" />
+<section class="band persona">
+  <blockquote><p class="say">“I want to look effortless at work without spending my lunch break on the phone with three different salons.”</p><footer>Priya Sharma, 28, marketing manager in New York. My persona for this project, and I get it.</footer></blockquote>
+  <Untangle rows={[['No same-day availability view', 'Quick, reliable bookings'], ['Inconsistent quality', 'Her preferred stylist, always available'], ['Scattered receipts and history', 'One place to track monthly beauty spend']]} left="What hurts" right="What she wants" />
+</section>
+<section class="band split"><Print src={layers} alt="Three Veloura screens stacked in layers: a salon page, the explore map and the home screen." class="bare" bare /><div><h2 class="say">Discover, compare, book.</h2><p class="tell">I put services first, because you know you want a haircut before you know where. Then a map with prices and ratings. Then the salon, with everything you’d normally message them to ask.</p></div></section>
+<section class="band"><h2 class="say">The whole trip, start to finish.</h2><Flow steps={['Welcome', 'Sign up', 'Home', 'Explore', 'Salon', 'Service', 'Professional', 'Date & time', 'Payment', 'Confirmation', 'My bookings']} /></section>
+<Rail label="Veloura screens" kind="ve" items={[
+  { img: account, name: 'Create account', alt: 'Create account form with social sign-up' }, { img: home, name: 'Home', alt: 'Home with services, recommended and recently viewed salons' }, { img: explore, name: 'Explore', alt: 'Map of salons with pricing and rating filters' }, { img: salon, name: 'Salon', alt: 'Salon page with rating, opening hours and packages' }, { img: services, name: 'Services', alt: 'Salon page with its list of services' },
+]} />
+<section class="band"><Chips face="SF Pro" stack="-apple-system, 'SF Pro Display', 'Segoe UI', sans-serif" colours={[['#E85D75', ''], ['#FFF0F3', ''], ['#F3F4F6', ''], ['#6B7280', ''], ['#FFFFFF', ''], ['#1A1A1A', '']]} /></section>

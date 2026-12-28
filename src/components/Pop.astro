@@ -1,0 +1,14 @@
+---
+/** A project as its real screens. `.real` is what you see, `.blue` is the same picture as a wireframe, seen through the lens or with the page turned over. */
+import { Image } from 'astro:assets'; import { pops, hue } from '../data/pops'; import { live } from '../data/live';
+interface Props { id: string; name: string; eager?: boolean; now?: boolean } const { id, name, eager, now } = Astro.props; const s = pops[id], load = eager ? 'eager' : 'lazy';
+const act = (e: string) => live[`${id}-${e}`];
+const place = (e: (typeof s.screens)[number], i: number) => `left:${e.x}%;top:${e.y}%;width:${e.w}%;aspect-ratio:${e.box[0]}/${e.box[1]};--z:${e.z};--i:${i}`;
+---
+<div class="pop" data-pop={now ? 'now' : ''} data-id={id} style={`--hue:${hue[id]};view-transition-name:card-${id};view-transition-class:piece`} role="img" aria-label={`${name}: screens from the project`}>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">{s.screens.map((e) => <symbol id={`w-${id}-${e.id}`} viewBox={`0 0 ${e.box[0]} ${e.box[1]}`}><g set:html={e.wire} /></symbol>)}</svg>
+  {['real', 'blue'].map((side) => <div class={side} aria-hidden="true">
+    {s.screens.map((e, i) => <div class:list={['scr', { web: e.web, photo: act(e.id)?.photo }]} data-scr={e.id} style={place(e, i)}>{side === 'real' && <div class="in" style={act(e.id)?.zoom && `transform:scale(${act(e.id)!.zoom})`}>{e.img && <Image src={e.img} alt="" width={Math.min(e.img.width, e.w > 31 ? 980 : 560)} quality={92} loading={load} />}{act(e.id)?.tone && <svg class="tone" viewBox={`0 0 ${e.box[0]} ${e.box[1]}`} set:html={act(e.id)!.tone} />}{act(e.id)?.svg && <svg class="live" viewBox={`0 0 ${e.box[0]} ${e.box[1]}`} set:html={act(e.id)!.svg} />}</div>}<svg class="wire"><use href={`#w-${id}-${e.id}`} /></svg></div>)}
+    {side === 'blue' && s.notes.map(([x, y, t]) => <span class="n hand" style={`left:${x}%;top:${y}%`}>{t}</span>)}
+  </div>)}
+</div>

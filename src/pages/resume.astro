@@ -1,0 +1,19 @@
+---
+import Part from '../components/Part.astro'; import Base from '../layouts/Base.astro'; import { site } from '../data/site'; import { cv } from '../data/cv';
+import Paper from '../components/Paper.astro'; import Foot from '../components/Foot.astro'; import '../styles/inside.css'; import '../styles/cv.css';
+const bits = (t: string) => t.split(/[[\]]/);
+---
+<Base page="resume" title="Résumé" description="Résumé of Drashti Patadiya, product designer with 1 year of experience in healthcare, AI, EV charging and music tech.">
+  <main id="main" class="inside">
+    <div class="cv-top"><p><span>Only got ten seconds?</span> <Part kind="button" act="skim" label="highlight the best bits" /></p><a class="bt dl" href="/drashti-patadiya-resume.pdf" download><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ar" d="M8 2v8M4.5 7 8 10.5 11.5 7" /><path d="M2.5 13.5h11" /></svg>Download résumé</a></div>
+    <Paper as="article" class="cv" sides="b" seed={6} deep={5} data-feed>
+      <header><h1>{site.name}</h1><p>{cv.roles}</p><ul><li><a href={`mailto:${site.email}`}>{site.email}</a></li><li><a href="tel:+917043121749">{site.phone}</a></li><li><a href="https://drashtipatadiya.vercel.app">Portfolio</a></li><li><a href={site.links.LinkedIn}>LinkedIn</a></li><li><mark>Open to relocate</mark></li></ul></header>
+      <section><h2>Professional summary</h2><p>{bits(cv.summary).map((t, i) => i % 2 ? <mark>{t}</mark> : t)}</p></section>
+      <section><h2>Skills</h2>{cv.skills.map((row) => <p>{row.map(([k, t], n) => <>{n ? ', ' : ''}<b>{k}</b> - {bits(t).map((x, i) => i % 2 ? <mark>{x}</mark> : x)}</>)}</p>)}</section>
+      <section><h2>Experience</h2>{cv.jobs.map((j) => <div class="job"><h3>{j.title} - <mark>{j.at}</mark><time>{j.when}</time></h3><ul class="dots">{j.did.map((d) => <li>{bits(d).map((x, i) => i % 2 ? <mark>{x}</mark> : x)}</li>)}</ul></div>)}</section>
+      <section><h2>Certifications</h2><ul class="dots">{cv.certificates.map((c) => <li>{c}</li>)}</ul></section>
+      <section><h2>Education</h2><p><b>{cv.school.degree}</b> - {cv.school.at}<br /><span class="soft">{cv.school.when}</span></p></section>
+    </Paper>
+    <Foot />
+  </main>
+</Base>

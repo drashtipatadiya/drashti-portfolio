@@ -1,0 +1,7 @@
+---
+/** A cut-out lying on the desk. Pick it up and throw it. */
+import { Image } from 'astro:assets';
+interface Props { src: ImageMetadata; class?: string; sway?: boolean; w?: number }
+const { src, class: cls, sway, w = 300 } = Astro.props;
+---
+<span class:list={['cut', cls]} data-cut={sway ? 'sway' : ''} aria-hidden="true"><Image src={src} alt="" width={w} quality={88} loading="eager" draggable="false" /></span>

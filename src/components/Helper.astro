@@ -1,0 +1,13 @@
+---
+/** The assistant. It stays open while you change pages. */
+import { ready } from '../data/ready'; const asks = ready.map((r) => r.q);
+---
+<aside class="helper" data-helper aria-label="Assistant" transition:persist="helper">
+  <section class="chat" id="helper" hidden aria-label="Chat with Drashti’s AI assistant">
+    <header><p>Drashti’s AI assistant</p><button type="button" class="shut" aria-label="Close the chat"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3 13 13M13 3 3 13" /></svg></button></header>
+    <div class="log" data-lenis-prevent aria-live="polite" tabindex="0" role="log"><p class="says">Hi! Ask me about Drashti’s work, her experience, or how to hire her.</p><ul class="picks">{asks.map((a) => <li><button type="button">{a}</button></li>)}</ul></div>
+    <form class="ask-box"><label class="vh" for="q">Your question</label><textarea id="q" rows="1" maxlength="500" placeholder="Type your question" enterkeyhint="send"></textarea><button type="submit" aria-label="Send" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.500V3M3.500 7.200 8 2.700 12.500 7.200" /></svg></button></form>
+    <p class="small">AI can make mistakes. Questions may be saved.</p>
+  </section>
+  <button type="button" class="orb" aria-expanded="false" aria-controls="helper" aria-label="Got a question? Ask Drashti’s AI assistant"><span aria-hidden="true"><span class="word">Got a question?</span><i class="bar"></i></span></button>
+</aside>

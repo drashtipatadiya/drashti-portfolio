@@ -1,0 +1,7 @@
+---
+/** A small picture inside a sentence. The words move apart and it drops into the gap. */
+import { Image } from 'astro:assets';
+interface Props { src: ImageMetadata; alt?: string; round?: boolean; more?: ImageMetadata[]; tilt?: number }
+const { src, alt = '', round, more = [], tilt = -4 } = Astro.props;
+---
+<span class:list={['bit', { round }]} data-bit style={`--r:${tilt}deg;--ar:${round ? 1 : (src.width / src.height).toFixed(3)}`}><span class="in">{[src, ...more].map((s, i) => <Image src={s} alt={i ? '' : alt} width={Math.min(s.width, 200)} quality={88} loading="eager" class:list={{ on: !i }} />)}</span></span>

@@ -1,0 +1,9 @@
+---
+/** What the work changed, printed like a till receipt. */
+import Paper from './Paper.astro'; import { impact } from '../data/impact';
+interface Props { id: string } const m = impact[Astro.props.id];
+---
+<section class="band impact" id="impact">
+  <div class="bill" data-bill><i class="slot" aria-hidden="true"></i><div class="feed"><Paper class="till" sides="b" seed={m.text.length} deep={6}><p class="shop">Impact</p><dl>{m.bill.map(([a, b]) => <div><dt>{a}</dt><i aria-hidden="true"></i><dd>{b}</dd></div>)}<div class="sum"><dt>{m.total[0]}</dt><i aria-hidden="true"></i><dd>{m.total[1]}</dd></div></dl><p class="shop">Thank you, come again</p></Paper></div></div>
+  <div><h2 class="say">{m.title}</h2><p class="tell">{m.text}</p><h3>What I’d measure next</h3><ul class="watch">{m.watch.map((w) => <li>{w}</li>)}</ul><h3>What stuck with me</h3><p class="hand stuck">{m.stuck}</p></div>
+</section>

@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro'; import Part from '../components/Part.astro'; import Bit from '../components/Bit.astro'; import Film from '../components/Film.astro'; import Lnk from '../components/Lnk.astro'; import Foot from '../components/Foot.astro'; import Mark from '../components/Mark.astro';
+import { site } from '../data/site'; import { work } from '../data/work'; 
+import face from '../assets/me/avatar.webp'; import read from '../assets/me/candid-1.webp'; import space from '../assets/me/headshot.webp'; import sea from '../assets/me/sunset.webp';
+import faceBit from '../assets/bits/face.webp'; import readBit from '../assets/bits/face-read.webp'; import spaceBit from '../assets/bits/face-space.webp'; import daisy from '../assets/bits/daisy.webp'; import coffee from '../assets/bits/coffee.webp'; import figma from '../assets/bits/figma.webp';
+import '../styles/home.css';
+const steps = [['Me', 'Sketch first', 'Pencil before pixels. It’s allowed to be ugly.'], ['Me', 'Try many', 'Quick versions of the same screen, sometimes with AI. The first idea is rarely the one.'], ['Me', 'Keep one', 'I say no a lot. That part is still my job.'], ['Me', 'Put it on the grid', 'One system, so every screen feels like family.'], ['People', 'Let people try it', 'They find what I missed. I fix it.']];
+const faq = [['what do you|design?', 'Web, apps, brands', 'Also motion design and Framer sites.', '#e39a00'], ['do you|use AI?', 'When it helps', 'I can work without it.', '#119a48'], ['would you|relocate?', 'Yes, I would', 'I’m in India and open to moving.', '#e85a10'], ['open|to work?', 'Yes, I am', 'Full time or freelance.', '#4434d6']];
+// nine other ways to lay out the same screen
+let s = 77; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+const many = Array.from({ length: 10 }, () => { const o: number[][] = []; let y = 12; while (y < 128) { const h = [6, 10, 22, 34][Math.floor(r() * 4)], c = r() > .55 ? 2 : 1; for (let i = 0; i < c; i++) o.push([10 + i * (c === 2 ? 42 : 0), y, c === 2 ? 38 : (r() > .5 ? 80 : 54), Math.min(h, 138 - y)]); y += h + 7; } return o; });
+const photos = [[face, 'Drashti smiling in a bright office, in a navy blazer and a blue shirt.', 'that’s me'], [read, 'Drashti reading a book beside a gramophone in a wooden room full of lamps.', 'reading'], [space, 'Drashti taking a mirror photo through a hand-painted frame of planets and an astronaut.', 'in space'], [sea, 'An orange sunset over the sea.', 'the sea']] as const;
+---
+<Base page="home">
+  <main id="main">
+    <section class="hero" id="start">
+      <div class="say-hi"><p class="hi hand">hi, <Bit src={faceBit} alt="Drashti, smiling" round more={[readBit, spaceBit]} /> I’m Drashti</p>
+        <h1><span class="w">I</span> <span class="w">build</span> <span class="w">the</span> <span class="w">parts</span> <span class="w">of</span> <span class="w">a</span> <span class="w">product</span> <input type="range" class="pt rg" min="200" max="800" step="10" value="400" aria-label="How bold the sentence is" /> <span class="w">that</span> <span class="w">people</span> <span class="w">never</span> <span class="w">think</span> <span class="w">about.</span> <button type="button" class="pt bt">don’t press</button></h1>
+        <p class="sub">Product designer in India. I sketch first, polish later. <span class="nb">Open to full-time and freelance work.</span></p></div>
+      <button type="button" class="pick" data-pick data-frame="cursor.png · pick me up" aria-label="Pick up the pixel cursor"><img src="/cursor/arrow@2x.png" alt="" width="44" height="44" draggable="false" /></button>
+    </section>
+
+    <section class="work" id="work"><h2>Selected work</h2>
+      <ul>{work.map((w) => <li><a href={`/works/${w.slug}`}><Film id={w.id} name={w.name} /><div class="cap"><div><h3>{w.name}</h3><p>{w.mine}</p></div><ul class="tags">{w.tags.map((t) => <li>{t}</li>)}</ul></div></a></li>)}</ul>
+    </section>
+
+    <section class="faq" id="faq"><div><h2>Before you ask <Part kind="button" act="ask" label="spin it" /></h2><p class="tell">It picks a question for you. Or lift any flap yourself.</p></div>
+      <div class="teller" data-teller>{faq.map(([q, n, t, c], k) => <div class="q" style={`--k:${k};--c:${c}`}><span><b>{n}</b>{t}</span><button type="button" aria-expanded="false"><em class="hand">{q.split('|').map((l, i) => <>{i ? <br /> : null}{l}{' '}</>)}</em></button></div>)}</div></section>
+
+    <section class="desk" id="process" aria-labelledby="process-t">
+      <div class="pin">
+        <div class="say-steps"><h2 id="process-t">It’s me, <span class="nb"><Bit src={coffee} alt="" tilt={6} /> coffee</span> and <span class="nb"><Bit src={figma} alt="" /> Figma.</span> Drag it <Part kind="slider" act="desk" label="Move through how I work" value={0} max={1000} /> along.</h2><ol>{steps.map(([who, what, text]) => <li><span class="type">{who}</span><div><h3>{what}</h3><p>{text}</p></div></li>)}</ol></div>
+        <div class="table" aria-hidden="true">
+          <svg class="ring" viewBox="0 0 200 200"><path d="M100 14a86 86 0 1 1-30 5" /><path d="M96 20a80 80 0 1 0 40 9" /></svg><svg class="cup" viewBox="0 0 200 200"><circle cx="100" cy="100" r="84" fill="#fdfdfd" /><path d="M176 78q36-4 36 22t-36 22" fill="none" stroke="#fdfdfd" stroke-width="15" /><circle cx="100" cy="100" r="72" fill="#3a2115" /><path d="M56 72a54 54 0 0 1 60-22" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="5" stroke-linecap="round" /></svg>
+          <div class="graph"></div>
+          {many.map((m) => <div class="slip"><svg viewBox="0 0 100 150">{m.map(([x, y, w, h]) => <rect x={x} y={y} width={w} height={h} rx="2" />)}</svg></div>)}
+          <div class="keep"><svg viewBox="0 0 100 150"><g class="rough"><path d="M11 13C30 11 60 12 88 11C90 24 88 36 89 47C60 49 33 47 11 48C10 36 12 24 11 13" /><path d="M12 14L88 47M88 12L12 47" /><path d="M12 58C35 56 48 59 67 57" /><path d="M12 66C40 65 60 67 86 65" /><path d="M12 75C21 74 36 75 46 74C47 88 46 98 47 108C33 109 23 108 12 109C11 97 12 86 12 75" /><path d="M54 74C66 73 77 75 88 74C89 87 88 97 88 108C77 109 65 107 54 108C53 97 54 86 54 74" /><path d="M13 122C38 120 62 122 87 121C88 127 88 132 87 137C62 138 38 137 13 138C12 132 12 127 13 122" /></g><g class="clean"><rect x="10" y="10" width="80" height="38" rx="3" /><rect x="10" y="56" width="56" height="4" rx="2" /><rect x="10" y="64" width="78" height="3" rx="1.500" /><rect x="10" y="74" width="37" height="34" rx="3" /><rect x="53" y="74" width="37" height="34" rx="3" /><rect class="btn" x="10" y="120" width="50" height="16" rx="8" /></g></svg></div>
+          <svg class="pencil" viewBox="0 0 160 16"><path d="M0 8L20 1V15Z" fill="#e8d3ae" /><path d="M0 8L7 5.500V10.500Z" fill="#222" /><path d="M20 1H142V15H20Z" fill="#eba81c" /><path d="M20 5.500H142V10H20Z" fill="#d18d06" /><path d="M142 1H150V15H142Z" fill="#c8cccc" /><path d="M150 1H156Q160 1 160 8T156 15H150Z" fill="#cf3f22" /></svg>
+          <svg class="loop" viewBox="0 0 300 380"><path d="M168 14C70 4 14 90 18 192C22 306 84 372 160 366C250 358 290 262 280 168C272 78 220 16 128 22" /></svg>
+          <svg class="marks" viewBox="0 0 300 380"><path d="M40 286C30 312 60 326 112 324C172 322 196 306 188 286C178 262 60 262 40 292" /><path d="M250 40L262 56L290 18" /><path d="M250 118L262 134L290 96" /><path d="M250 206L262 222L290 184" /><path d="M250 292L262 308L290 270" /></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="me" id="about">
+      <div class="pile" data-pile>{photos.map(([src, alt, cap], i) => <figure style={`--i:${i}`}><Image src={src} alt={alt} width={520} quality={84} draggable="false" loading="lazy" /><figcaption class="hand">{cap}</figcaption></figure>)}</div>
+      <div><h2>It started with <span class="nb"><Bit src={daisy} alt="" tilt={8} /> drawing.</span> Design gave it a&nbsp;purpose.</h2><p class="tell">I work in <span class="nb"><Bit src={figma} alt="" tilt={5} /> Figma</span>, designing apps, websites and brands for AI, SaaS and music tech.</p><Lnk href="/about">More about me</Lnk><p class="tell">Drag the photos around, then&nbsp; <Part kind="button" act="tidy" label="put them back" c="#fff" /></p></div>
+    </section>
+
+    <section class="post" id="contact" aria-labelledby="contact-t">
+      <form class="mail" data-mail={site.email} action={`https://formsubmit.co/${site.email}`} method="post"><input type="hidden" name="_subject" value="New letter from Drashti’s portfolio" /><input type="hidden" name="_template" value="table" /><input type="hidden" name="topic" value="Not picked" />
+        <div class="env"><i class="back"></i>
+          <div class="letter"><div class="mid"><h2 id="contact-t">Write me a letter</h2><label for="who">Dear Drashti, I’m</label><input id="who" name="name" type="text" maxlength="80" autocomplete="name" spellcheck="false" placeholder="your name" required /><label for="msg">and I’d like to talk about</label><textarea id="msg" name="message" rows="2" maxlength="900" data-lenis-prevent placeholder="a job, an idea" required></textarea><label for="mail">Write back to me at</label><input id="mail" name="email" type="email" maxlength="120" autocomplete="email" spellcheck="false" placeholder="you@work.com" required /><input class="trap" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" /></div></div>
+          <i class="front"><svg viewBox="0 0 400 240" preserveAspectRatio="none"><path d="M0 0L200 128L400 0V240H0Z" fill="#fdfdfd" /><path d="M0 240L172 110M400 240L228 110M0 0L200 128L400 0" fill="none" stroke="#111111" stroke-opacity=".16" vector-effect="non-scaling-stroke" /></svg></i><i class="flap"><svg viewBox="0 0 400 140" preserveAspectRatio="none"><path d="M0 0H400L212 134Q200 142 188 134Z" fill="#f7f7f6" stroke="#111111" stroke-opacity=".18" vector-effect="non-scaling-stroke" /></svg></i>
+          <span class="tick"><span class="perf"><Mark /></span></span>
+          <span class="go"><button type="submit" class="pt bt">Post it</button></span>
+        </div>
+        <p class="said" aria-live="polite" data-said></p><p class="sent hand" aria-hidden="true">Sent! Thank you, <span></span>.<br />I’ll reply soon.</p>
+      </form>
+      <div class="other"><p class="hand" data-hello aria-hidden="true"></p><p class="tell">I’m open to full-time roles and freelance projects: web, apps, motion, branding and Framer sites. I usually reply within a day or two.</p><p class="starts">Not sure how to start? <button type="button" class="pt bt" data-act="start" data-topic="Job opportunity" data-text="a job. We’re looking for a designer.">a job</button> <button type="button" class="pt bt" data-act="start" data-topic="Freelance project" data-text="a freelance project.">a freelance project</button> <button type="button" class="pt bt" data-act="start" data-topic="Just saying hi" data-text="nothing, really. Just saying hi!">just hi</button></p><p><Lnk href={`mailto:${site.email}`}>{site.email}</Lnk> <button type="button" class="copy" data-copy={site.email}>copy</button></p></div>
+    </section>
+    <Foot />
+  </main>
+</Base>

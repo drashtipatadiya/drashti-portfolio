@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro'; import Paper from '../components/Paper.astro'; import Lnk from '../components/Lnk.astro'; import '../styles/inside.css';
+---
+<Base page="lost" title="Page not found" hidden><main id="main" class="inside lost">
+  <p class="hand">error 404</p>
+  <div class="ripped" data-ripped><Paper sides="r" seed={4} deep={16}><h1>This page got</h1></Paper><Paper sides="l" seed={4} deep={16}><p class="say">torn out.</p></Paper><i class="fix" aria-hidden="true"></i></div>
+  <div class="way"><p class="tell">The link may be old, or the page has moved.</p><p><Lnk href="/">Take me home</Lnk> <button type="button" class="pt bt" data-tape>tape it back</button></p></div>
+</main></Base>

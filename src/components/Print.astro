@@ -1,0 +1,8 @@
+---
+/** A picture put down on the page and taped. */
+import { Image } from 'astro:assets';
+interface Props { src: ImageMetadata; alt: string; class?: string; sizes?: string; caption?: string; bare?: boolean; eager?: boolean }
+const { src, alt, class: cls, sizes = '(max-width: 760px) 86vw, 50vw', caption, bare, eager } = Astro.props;
+const widths = [480, 800, 1200, src.width].filter((w, i, a) => w <= src.width && a.indexOf(w) === i);
+---
+<figure class:list={['print', cls, { bare }]} data-print><div>{!bare && <i class="tape" aria-hidden="true"></i>}<Image src={src} alt={alt} widths={widths} sizes={sizes} quality={84} loading={eager ? 'eager' : 'lazy'} /></div>{caption && <figcaption>{caption}</figcaption>}</figure>

@@ -1,0 +1,11 @@
+---
+/** A project as a short looping film. The films are made in tools/films. `.bw` is the same picture in black and white, uncovered when the page turns dark. */
+import { hue } from '../data/pops'; import { createHash } from 'node:crypto'; import { readFileSync } from 'node:fs';
+interface Props { id: string; name: string } const { id, name } = Astro.props;
+// a new film gets a new address, so no browser keeps an old copy
+const at = (f: string) => `/films/${f}?v=${createHash('md5').update(readFileSync(`public/films/${f}`)).digest('hex').slice(0, 8)}`, still = at(`${id}.jpg`), film = at(`${id}.mp4`);
+---
+<div class="film" data-film style={`--hue:${hue[id]};background-image:url(${still});view-transition-name:card-${id};view-transition-class:piece`}>
+  <video poster={still} data-src={film} muted loop playsinline preload="none" disablepictureinpicture aria-label={`${name}: a short film of the project`} width="1600" height="900"></video>
+  <span class="tag"><b>View case study<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" /></svg></b></span><i class="bw" aria-hidden="true"></i>
+</div>

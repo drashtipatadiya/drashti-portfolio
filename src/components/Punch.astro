@@ -1,0 +1,5 @@
+---
+/** One hole for every project read. */
+import { work } from '../data/work'; import { hue } from '../data/pops'; interface Props { id: string } const { id } = Astro.props;
+---
+<div class="punch" data-punch={id}><p>Read all four, fill the card</p><ul>{work.map((w) => <li data-id={w.id} style={`--hue:${hue[w.id]}`}><a href={`/works/${w.slug}`} aria-label={w.name}><i></i></a></li>)}</ul><p data-count aria-live="polite"></p><b class="tool" aria-hidden="true"></b></div>

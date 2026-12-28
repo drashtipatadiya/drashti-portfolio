@@ -1,0 +1,20 @@
+---
+import { site } from '../data/site';
+const inks = ['Black', 'Yellow', 'Blue', 'Green', 'Red'], hues = ['var(--pen)', '#e39a00', '#4434d6', '#119a48', '#cf3f22'];
+/** the whole palette: greys, then every hue from light to deep */
+const hex = (h: number, s: number, l: number) => { const a = s * Math.min(l, 1 - l), f = (n: number) => { const k = (n + h / 30) % 12; return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); }; return f(0) + f(8) + f(4); };
+const wells = [Array.from({ length: 12 }, (_, i) => hex(0, 0, 1 - i / 11)), ...[.88, .76, .64, .52, .4, .28, .17].map((l) => Array.from({ length: 12 }, (_, i) => hex(i * 30, l > .6 ? .9 : .82, l)))].flat();
+---
+<div class="dood" data-doodle><h2>Leave me a doodle</h2>
+  <div class="sheet"><i class="tape" aria-hidden="true"></i><canvas role="img" aria-label="A blank sheet to draw on with a mouse or a finger"></canvas><p class="hint hand" aria-hidden="true">draw anything here<svg viewBox="0 0 150 14"><path pathLength="1" d="M3 9C22 2 30 3 34 8S46 13 54 7S70 2 76 8S92 12 100 7S122 3 147 7" /></svg></p><i class="dot" aria-hidden="true"></i>
+    <div class="inks" role="group" aria-label="Colour">{inks.map((n, i) => <button type="button" data-ink aria-label={n} aria-pressed="false" style={`--h:${hues[i]}`}></button>)}<button type="button" data-more class="more" aria-label="All colours" aria-expanded="false" aria-pressed="false"></button></div>
+    <div class="wells" role="group" aria-label="All colours" hidden>{wells.map((h) => <button type="button" data-hex={h} aria-label={`#${h}`} style={`background:#${h}`}></button>)}</div>
+    <div class="kit" role="group" aria-label="Tool">
+      <button type="button" data-tool aria-label="Pencil" aria-pressed="true"><svg viewBox="0 0 40 110"><path class="b" d="M9 34V112H31V34" /><path class="b" d="M9 34L20 3L31 34Q27 30 23.500 34Q20 30 16.500 34Q13 30 9 34Z" /><path class="i" d="M20 3L24.500 15.500Q20 18 15.500 15.500Z" /><path d="M16.500 34V112M23.500 34V112" /></svg></button>
+      <button type="button" data-tool aria-label="Marker" aria-pressed="false"><svg viewBox="0 0 40 110"><path class="i" d="M16 20V9Q16 5 20 5Q24 5 24 9V20Z" /><path class="b" d="M13 34L15 20H25L27 34Z" /><path class="b" d="M8 112V44Q8 34 15 34H25Q32 34 32 44V112" /><path class="i" d="M8 58H32V68H8Z" /></svg></button>
+      <button type="button" data-tool aria-label="Brush" aria-pressed="false"><svg viewBox="0 0 40 110"><path class="i" d="M20 2C22 12 30 18 29 30Q28 38 25 42H15Q12 38 11 30C10 18 18 12 20 2Z" /><path class="b" d="M14 42H26L27 60H13Z" /><path d="M13.700 49H26.300" /><path class="b" d="M13 60H27L24 112H16Z" /></svg></button>
+      <button type="button" data-tool aria-label="Eraser" aria-pressed="false"><svg viewBox="0 0 40 110"><path class="e" d="M7 38V20Q7 8 20 8Q33 8 33 20V38Z" /><path class="b" d="M7 38H33V112H7Z" /><path d="M7 45H33M7 52H33" /></svg></button>
+    </div>
+    <div class="back"><button type="button" data-undo aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M8 5L4 9L8 13M4.500 9H14A5 5 0 0 1 14 19H9" /></svg></button><button type="button" data-redo aria-label="Redo"><svg viewBox="0 0 24 24"><path d="M16 5L20 9L16 13M19.500 9H10A5 5 0 0 0 10 19H15" /></svg></button><button type="button" data-clear>clear</button></div>
+    <form data-to={site.email} action={`https://formsubmit.co/${site.email}`} method="post"><input class="trap" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" /><input class="sign hand" name="name" type="text" maxlength="60" autocomplete="name" spellcheck="false" placeholder="sign it here" aria-label="Your name, if you like" /><button type="submit">send<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M5 9L10 4L15 9" /></svg></button></form>
+    <p class="said-it" data-doodsay aria-live="polite"></p></div></div>

@@ -1,0 +1,6 @@
+---
+import { torn } from '../data/torn';
+interface Props { seed?: number; sides?: string; deep?: number; class?: string; as?: any; [k: string]: any }
+const { seed = 1, sides = 'tb', deep = 5, class: cls, as: Tag = 'div', ...rest } = Astro.props;
+---
+<Tag class:list={['paper', cls]} {...rest}><span class="face" style={`clip-path:${torn(seed, sides, deep)}`} aria-hidden="true"></span><slot /></Tag>
