@@ -7,7 +7,7 @@ export function getStaticPaths() { return work.map((w, i) => ({ params: { slug: 
 interface Props { w: Work; next: Work }
 const { w, next } = Astro.props; const Body = { ev: Ev, veloura: Veloura, craftresume: Craftresume, roast: Roast }[w.id]!;
 ---
-<Base page="case" title={w.name} description={w.about} image={`/og/${w.id}.jpg`}>
+<Base page="case" title={w.name} description={w.about} image={`/og/${w.id}-2.jpg`}>
   <main id="main" class={`inside case ${w.id}`}>
     <section class="hero2"><Pop id={w.id} name={w.name} eager now /><div><p class="type">{w.type}</p><h1>{w.name}</h1><p class="tell">{w.mine}</p><p class="try">{w.id === 'ev' ? <>My battery’s at <Part kind="slider" act="battery" label="Battery level" min={8} value={12} /> <b data-out>12%</b>.</> : w.id === 'veloura' ? <>Go on, book one: <Part kind="button" act="book" label="pick a salon" /></> : w.id === 'craftresume' ? <Part kind="button" act="words" label="find better words" /> : <>Light <Part kind="slider" act="roast" label="How dark the roast is" max={2} value={2} /> dark</>}<span class="hand" data-say aria-live="polite">{{ ev: 'Time to find a charger.', veloura: 'Three taps to go.', craftresume: '“I did some stuff.”', roast: 'Dark, in brown.' }[w.id]}</span></p></div></section>
     <dl class="band facts-row">{impact[w.id].facts.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
