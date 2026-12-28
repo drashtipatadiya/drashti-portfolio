@@ -1,3 +1,14 @@
+// src/scripts/ink.ts
+/** its own subject for every email, or Gmail stacks them all in one conversation */
+const subject = (name) => `${name || "Someone"} left you a doodle (${new Intl.DateTimeFormat("en-GB", {
+	timeZone: "Asia/Kolkata",
+	day: "numeric",
+	month: "short",
+	hour: "numeric",
+	minute: "2-digit",
+	second: "2-digit",
+	hour12: true
+}).format(/* @__PURE__ */ new Date())})`;
 // src/data/site.ts
 const site = {
 	name: "Drashti Patadiya",
@@ -88,7 +99,7 @@ async function POST(request) {
 	if (!b || b.trap || typeof b.png !== "string" || !/^iVBORw0KGgo[A-Za-z0-9+/]+=*$/.test(b.png)) return reply({ error: "picture" }, 400);
 	if (perPerson(request.headers.get("x-real-ip") ?? "someone") || everyone("all")) return reply({ error: "slow down" }, 429);
 	const name = clean(b.name, 60) || "Someone", code = typeof b.link === "string" && /^[\w-]{1,9000}$/.test(b.link) ? b.link : "";
-	const ok = await send("Portfolio doodle", `${name} left you a doodle`, `${name} drew something for you. The picture is attached.${code ? `\n\nWatch it being drawn:\n${request.headers.get("origin")}/doodle#${code}` : ""}`, void 0, [{
+	const ok = await send("Portfolio doodle", subject(name), `${name} drew something for you. The picture is attached.${code ? `\n\nWatch it being drawn:\n${request.headers.get("origin")}/doodle#${code}` : ""}`, void 0, [{
 		filename: "doodle.png",
 		content: b.png
 	}]);

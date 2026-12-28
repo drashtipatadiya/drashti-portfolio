@@ -20,6 +20,8 @@ export default defineConfig({
   redirects: { '/works': '/#work', '/contact': '/#contact' },
   site: 'https://drashtipatadiya.vercel.app',
   trailingSlash: 'ignore',
+  // src/scripts/ahead.ts does this
+  prefetch: false,
   build: { inlineStylesheets: 'auto' },
   devToolbar: { enabled: false },
   vite: { plugins: [api], build: { chunkSizeWarningLimit: 900 } },

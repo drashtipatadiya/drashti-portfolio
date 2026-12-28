@@ -2,7 +2,7 @@ import { gsap } from 'gsap';
 /** The project films. A card is laid down as it comes in and leans away as it leaves, and its film only plays while you can see it. */
 export function films(mo: boolean, signal: AbortSignal) {
   const cards = [...document.querySelectorAll<HTMLElement>('[data-film]')]; if (!cards.length) return;
-  const near = new IntersectionObserver((l) => { for (const e of l) if (e.isIntersecting) { const v = e.target.querySelector('video')!; if (!v.src) { v.src = v.dataset.src!; v.preload = 'auto'; } near.unobserve(e.target); } }, { rootMargin: '90% 0px' });
+  const near = new IntersectionObserver((l) => { for (const e of l) if (e.isIntersecting) { const v = e.target.querySelector('video')!; if (!v.src) { v.src = v.dataset.src!; v.preload = 'auto'; } near.unobserve(e.target); } }, { rootMargin: '35% 0px' });
   // whatever stops a film (a broken download, another tab, a sleeping phone), it starts again as soon as it can
   const on = new Set<HTMLVideoElement>(), tries = new Map<HTMLVideoElement, number>();
   const play = (v: HTMLVideoElement) => { if (!v.src) v.src = v.dataset.src!; else if (v.error) v.load(); v.muted = true; v.play().catch(() => {}); }, wake = () => { if (!document.hidden) on.forEach((v) => { if (v.paused) play(v); }); };

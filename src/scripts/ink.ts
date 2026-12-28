@@ -1,5 +1,7 @@
 /** Ink for the doodle pad: how each tool leaves its mark, and how a drawing travels inside a link. */
 export type Stroke = { t: number; c: number; p: number[] }; export type Doodle = { w: number; h: number; s: Stroke[] };
+/** its own subject for every email, or Gmail stacks them all in one conversation */
+export const subject = (name: string) => `${name || 'Someone'} left you a doodle (${new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true }).format(new Date())})`;
 export const INKS = ['#111111', '#e39a00', '#4434d6', '#119a48', '#cf3f22'];
 /** 0 to 4 is one of the inks, anything from 16 up is any other colour (16 + its rgb number) */
 export const hueOf = (c: number, ink = INKS[0]) => (c >= 16 ? `#${(c - 16).toString(16).padStart(6, '0')}` : c ? INKS[c] : ink);

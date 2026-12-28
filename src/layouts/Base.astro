@@ -3,6 +3,7 @@ import '../styles/base.css'; import '../styles/helper.css';
 import { ClientRouter } from 'astro:transitions';
 import Mark from '../components/Mark.astro'; import Pen from '../components/Pen.astro'; import Part from '../components/Part.astro'; import Helper from '../components/Helper.astro'; import Crew from '../components/Crew.astro';
 import { site } from '../data/site';
+import news from '../../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url'; import hand from '../../node_modules/@fontsource/nothing-you-could-do/files/nothing-you-could-do-latin-400-normal.woff2?url';
 interface Props { title?: string; description?: string; page: string; image?: string; hidden?: boolean }
 const { title, description = site.description, page, image = '/og.jpg', hidden } = Astro.props;
 const full = title ? `${title} · ${site.name}` : `${site.name} · ${site.role}`;
@@ -19,6 +20,7 @@ const nav = [['/#work', 'Work', '/works'], ['/about', 'About', '/about'], ['/res
     <script is:inline>
       (() => { const set = (d) => d.classList.add('js', 'mo'); set(document.documentElement); document.addEventListener('astro:before-swap', (e) => set(e.newDocument.documentElement)); })();
     </script>
+    {[news, hand].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
     <ClientRouter />
   </head>
   <body data-page={page}>

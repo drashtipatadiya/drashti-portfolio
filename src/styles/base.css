@@ -1,6 +1,6 @@
 @import './pop.css';
 @font-face { font-family: News; src: url('../../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
-@font-face { font-family: News; font-style: italic; src: url('../../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-italic.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: News; font-style: italic; src: url('../../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
 @font-face { font-family: Hand; src: url('../../node_modules/@fontsource/nothing-you-could-do/files/nothing-you-could-do-latin-400-normal.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: Type; src: url('../../node_modules/@fontsource/courier-prime/files/courier-prime-latin-400-normal.woff2') format('woff2'); font-display: swap; }
 :root {
@@ -58,9 +58,9 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; 
 /* to another page: the paper and the menu stay, only what is written on them changes */
 .top { view-transition-name: top; }
 .mo::view-transition-group(root), .mo::view-transition-group(top) { animation: none; } .mo::view-transition-image-pair(root) { isolation: auto; } ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
-.mo::view-transition-old(root) { animation: leave .26s cubic-bezier(.4, 0, 1, 1) both !important; z-index: 2; } .mo::view-transition-new(root) { animation: none !important; opacity: 1; }
-.mo::view-transition-old(top), .mo::view-transition-new(top) { animation-duration: .26s; } .mo::view-transition-group(top) { z-index: 6; }
-.mo::view-transition-group(.piece) { animation-duration: .6s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); z-index: 5; } .mo::view-transition-old(.piece):only-child { animation: leave .26s cubic-bezier(.4, 0, 1, 1) both; }
+.mo::view-transition-old(root) { animation: leave .14s cubic-bezier(.4, 0, 1, 1) both !important; z-index: 2; } .mo::view-transition-new(root) { animation: none !important; opacity: 1; }
+.mo::view-transition-old(top), .mo::view-transition-new(top) { animation-duration: .14s; } .mo::view-transition-group(top) { z-index: 6; }
+.mo::view-transition-group(.piece) { animation-duration: .42s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); z-index: 5; } .mo::view-transition-old(.piece):only-child { animation: leave .14s cubic-bezier(.4, 0, 1, 1) both; }
 html:not(.mo)::view-transition-group(*), html:not(.mo)::view-transition-old(*), html:not(.mo)::view-transition-new(*) { animation: none !important; }
 @keyframes leave { to { opacity: 0; translate: 0 -14px; } }
 .wd { display: inline-block; overflow: clip; vertical-align: top; padding: .1em .06em .22em; margin: -.1em -.06em -.22em; } .wd > i { display: inline-block; font-style: inherit; }
@@ -99,3 +99,7 @@ input.rg[data-mouse]:focus-visible { outline: none; }
 .crew { position: fixed; inset: 0; z-index: 43; pointer-events: none; overflow: clip; color: #111111; } .dark-top .crew { color: #fff; } .crew > div { position: absolute; left: -16px; top: -35px; width: 32px; height: 35px; visibility: hidden; pointer-events: auto; cursor: pointer; will-change: transform; } .crew svg { width: 100%; height: 100%; overflow: visible; display: block; } .crew .eye { fill: #fff; stroke: #1111113d; stroke-width: .8; } .crew .eyes { transform-box: fill-box; transform-origin: 50% 60%; animation: blink 4.6s infinite; } .crew > div:nth-child(2n) .eyes { animation-delay: -1.7s; } .crew > div:nth-child(3n) .eyes { animation-delay: -3.1s; } @keyframes blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.1); } } .crew .pup { fill: #111111; } .crew p { position: absolute; bottom: calc(100% + 3px); left: 50%; translate: -50%; white-space: nowrap; font: 15px/1 Hand, cursive; opacity: 0; pointer-events: none; } @media (max-width: 760px) { .crew > div:nth-child(n + 4) { display: none; } .crew > div { width: 28px; left: -14px; top: -31px; height: 31px; } } @media print { .crew { display: none; } }
 
 
+
+/* the click is answered at once, also when the next page is still on its way */
+.film { transition: scale .18s cubic-bezier(.2, .8, .2, 1); } .work a:active .film, .film.go { scale: .985; } .going, .going * { cursor: progress !important; }
+.going body::after { content: ''; position: fixed; z-index: 70; left: 0; top: 0; width: 100%; height: 3px; background: #e39a00; transform-origin: 0 50%; animation: going 5s .12s cubic-bezier(.1, .7, .2, 1) both; } @keyframes going { from { transform: scaleX(0); } to { transform: scaleX(.92); } }

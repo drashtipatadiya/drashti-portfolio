@@ -1,5 +1,5 @@
 import { gsap } from 'gsap'; import { ScrollTrigger } from 'gsap/ScrollTrigger'; import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin'; import { Draggable } from 'gsap/Draggable'; import { InertiaPlugin } from 'gsap/InertiaPlugin';
-import Lenis from 'lenis'; import { pops } from './pops'; import { live } from './live'; import { films } from './films'; import { home } from './home'; import { parts } from './parts'; import { bits } from './bits'; import { doodle } from './doodle'; import { tiny } from './tiny'; import { under } from './under'; import { menu } from './menu'; import { acts } from './acts'; import { arrive } from './arrive'; import { helper } from './helper'; import { crew } from './crew';
+import Lenis from 'lenis'; import { pops } from './pops'; import { live } from './live'; import { films } from './films'; import { home } from './home'; import { parts } from './parts'; import { bits } from './bits'; import { doodle } from './doodle'; import { tiny } from './tiny'; import { under } from './under'; import { menu } from './menu'; import { ahead } from './ahead'; import { acts } from './acts'; import { arrive } from './arrive'; import { helper } from './helper'; import { crew } from './crew';
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, Draggable, InertiaPlugin); ScrollTrigger.config({ ignoreMobileResize: true });
 let lenis: Lenis | undefined; gsap.ticker.add((t) => lenis?.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
 let returning = false;
@@ -18,8 +18,8 @@ function start() {
   const place = () => { ScrollTrigger.refresh(); const at = returning ? Number(history.state?.scrollY ?? 0) : document.getElementById(location.hash.slice(1)); returning = false; if (!at) return; const y = typeof at === 'number' ? at : at.getBoundingClientRect().top + scrollY; history.replaceState({ ...history.state, scrollY: y }, ''); if (lenis) { lenis.resize(); lenis.scrollTo(y, { immediate: true, force: true }); } else scrollTo(0, y); };
   document.fonts.ready.then(() => { if (!signal.aborted) requestAnimationFrame(place); });
 }
-document.addEventListener('astro:before-preparation', (e) => { returning = (e as Event & { navigationType?: string }).navigationType === 'traverse'; });
-document.addEventListener('astro:page-load', () => { start(); helper(); }); document.addEventListener('astro:after-swap', arrive);
+document.addEventListener('astro:before-preparation', (e) => { document.documentElement.classList.add('going'); (e as Event & { sourceElement?: Element }).sourceElement?.querySelector('.film')?.classList.add('go'); document.querySelectorAll('video').forEach((v) => v.pause()); returning = (e as Event & { navigationType?: string }).navigationType === 'traverse'; });
+document.addEventListener('astro:page-load', () => { start(); helper(); ahead(); }); document.addEventListener('astro:after-swap', arrive);
 // loops started on the last page would go on forever, so anything moving that is no longer on the page stops
 document.addEventListener('astro:page-load', () => { for (const t of gsap.globalTimeline.getChildren(true, true, false) as gsap.core.Tween[]) { const e = t.targets(); if (e.length && e.every((x) => x instanceof Element && !x.isConnected)) t.kill(); } });
 // a jump ends any glide that is still going, so the two never fight
