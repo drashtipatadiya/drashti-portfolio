@@ -13,15 +13,22 @@ const ROLE: Record<string, string> = { ev: 'the personas, user flow, wireframes 
 const FOR: Record<string, string> = { ev: 'Daily EV drivers, and fleet managers who plan charging for several vehicles.', veloura: 'People who book a salon between two meetings and don’t have time to call around.', craftresume: 'Job seekers who aren’t sure how to structure a resume or get it past an ATS.', roast: 'Everyday coffee drinkers who’d like a brand with more personality.' };
 const HOW: Record<string, string> = { ev: 'She started with two personas and six pain points, mapped the flow from search to charging summary, and drew grey wireframes before the final screens. Then the flow went through usability testing.', veloura: 'She started with a persona, a busy marketing manager, and put services before salons, because people know they want a haircut before they know where. The map, prices, ratings and booking follow from that.', craftresume: 'She built it around one persona and a six-step flow: log in, home, templates, add details, preview and dashboard. The page updates while you type.', roast: 'She told the roast by colour: navy for light, yellow for medium, brown for dark. The front of each pack introduces the bean, and the back says how to brew it.' };
 const NEAT: Record<string, string> = { ev: 'Its most useful screen is the one for when nothing is free: see when a charger frees up, get notified, or find another station.', veloura: 'Services, prices, hours and ratings are all on the salon’s page, so there’s nothing left to message them about.', craftresume: 'An AI writer suggests wording when the words won’t come.', roast: 'One cast of bean characters carries the packs, pattern, stickers and loyalty cards.' };
+const LOOK: Record<string, string> = { ev: 'The colours and type of EV Finder are easiest to see on its page, next to the final screens.', veloura: 'Veloura uses a warm rose red (#E85D75) with white and soft greys, and SF Pro for the type.', craftresume: 'Craftresume uses teal, purple and a soft blue on white, and Poppins for the type.', roast: 'Roast uses navy, yellow, brown, cream and white. The typefaces are Bricolage Grotesque for headlines and DM Sans for the small print.' };
+const STUCK: Record<string, string> = { ev: 'What to show when no charger is free. That screen became the most useful one: see when a charger frees up, get notified, or find another station.', veloura: 'What stayed with her: nobody opens a salon app to look at an app, they want the haircut. So she kept the booking short.', craftresume: 'The blank page. A half-filled resume is far less scary, so people start from a template and get help with the words.', roast: 'Being silly and still useful: the front of each pack is playful, but the back tells you how to brew it.' };
 const project = (id: string) => work.find((w) => w.id === id)!, page = (id: string) => `/works/${project(id).slug}`;
 const named = (t: string) => NAMED.find(([, r]) => r.test(t))?.[0];
 /** a question about one project: which side of it? */
 function about(id: string, t: string): Reply {
   const w = project(id), go = page(id);
+  if (/\b(colou?rs?|palette|fonts?|typefaces?|typography)\b/.test(t)) return { a: LOOK[id], go };
+  if (/\bhow many\b.*\b(users?|people|testers?|drivers?|interviews?|participants?)\b/.test(t)) return { a: id === 'ev' ? 'The new flow went through usability testing, but the number of testers isn’t published. The case study is built around two personas and six pain points.' : `No user numbers are published for ${w.name}.`, go };
+  if (/\b(test|tested|testing|tests|tried)\b/.test(t)) return id === 'ev' ? { a: 'Yes, the new EV Finder flow went through usability testing. No test numbers are published.', go } : unsure(`Whether ${w.name} was tested with people`);
+  if (/\b(hard\w*|difficult\w*|tricky|learn\w*|lesson\w*|stuck)\b/.test(t)) return { a: STUCK[id], go };
+  if (/\b(uses?|using|with|have|has)\b.*\bai\b/.test(t) && id === 'craftresume') return { a: 'Yes. Craftresume has an AI writer that suggests wording when the words won’t come. People can keep it or change it.', go };
   if (/\b(who|whom|audience|users?|target|persona)\b/.test(t) && !/\b(made|designed|did|built|she)\b/.test(t)) return { a: FOR[id], go };
   if (/\b(role|part|her work|did she do|she do|contribut\w*|responsib\w*)\b/.test(t)) return { a: `On ${w.name} she did ${ROLE[id]}.`, go };
   if (/\bhow (long|many (hours|days|weeks))\b/.test(t)) return unsure(`How long ${w.name} took`);
-  if (/\b(launch\w*|live|real client|client|concept|published|download|store)\b/.test(t)) return unsure(`Whether ${w.name} was client work or has launched`);
+  if (/\b(launch\w*|live|real|client|concept|published|download|store)\b/.test(t)) return unsure(`Whether ${w.name} was client work or has launched`);
   if (/\b(results?|impact|metrics?|numbers?|conversion|outcome|success\w*)\b/.test(t)) return { a: `The case study shows what the design solves, not numbers after a launch, and none are published. ${NEAT[id]}`, go };
   if (/\b(problem|pain|solve[sd]?|solution|challenge|purpose)\b/.test(t)) return { a: `The problem: ${low(w.before)} Her answer: ${low(w.after)}`, go };
   if (/\b(why|how|process|approach|steps?|flow|research|test\w*|decisions?)\b/.test(t)) return { a: HOW[id], go };
@@ -31,6 +38,33 @@ function about(id: string, t: string): Reply {
 
 /* ---------- topics: the first one that fits answers ---------- */
 const TOPICS: [RegExp, Reply][] = [
+  [/\b(api|secret|admin) ?(key|token|password)s?\b|\bpasswords?\b/, { a: 'I can only talk about Drashti’s work and how to hire her.' }],
+  [/\b(save|saved|saving|store|stored|record|recorded|track|tracking|read|see)\b.*\b(my|this|these|our|the) (questions?|chats?|messages?|data|conversations?)\b|\bprivacy\b|\b(chat|this|conversation) (private|saved|recorded)\b/, { a: 'This chat isn’t saved right now. Still, please keep private details out of it. For anything personal, email Drashti.', go: CONTACT }],
+  [/\b(doodles?|draw (something|here|on)|drawing pad|sketch pad)\b/, { a: 'Scroll to the end of a page like About and you’ll find a sheet. Pick a pencil and a colour, draw anything, then press send. It goes straight to Drashti.', go: '/about' }],
+  [/\b(circle|lens|magnif\w*|cursor|mouse|pointer)\b/, { a: 'That circle is a lens. Move it over the page and you see what’s underneath: the grid, the sizes and the spacing behind the design.' }],
+  [/\b(creatures?|monsters?|tiny (guys?|things?|logos?)|little (guys?|things?|logos?)|walking (logos?|things?))\b/, { a: 'Those are the tools Drashti works with, on little legs. They walk around the page for fun.' }],
+  [/\b(dark|light|black|night) (mode|theme|version)\b|\bwhat (is|does|s) (the|this|that) (toggle|switch)\b/, { a: 'Use the switch at the top right of the page to go between light and dark.' }],
+  [/\brahul\b/, { a: 'Rahul is a persona in EV Finder: 28, a software engineer in Ahmedabad who drives a Tata Nexon EV every day and depends on public chargers.', go: page('ev') }],
+  [/\banita\b/, { a: 'Anita is a persona in EV Finder: 54, a vehicle operations manager in Surat who plans charging for a fleet of delivery vehicles.', go: page('ev') }],
+  [/\bpriya\b/, { a: 'Priya is the persona in Veloura: 28, a marketing manager in New York who wants to book a salon without losing her lunch break.', go: page('veloura') }],
+  [/\bsneha\b/, { a: 'Sneha is the persona in Craftresume: 26, a marketing executive in Pune who needs a clean resume quickly.', go: page('craftresume') }],
+  [/\b(testimonials?|reviews?|recommendations?|references?)\b/, { a: 'There are no testimonials on this site yet. For references, ask Drashti directly.', go: CONTACT }],
+  [/\b(awards?|awarded|awwwards|prizes?)\b|\b(she|drashti) won\b/, { a: 'No awards are listed here. The case studies show her work best.', go: '/#work' }],
+  [/\b(results?|metrics?|impact|kpis?|roi|conversions?|numbers)\b/, { a: 'The case studies here don’t publish numbers after a launch; each one says what she’d measure next. From her roles: four connected products and a design system with 40+ components for S Rocks Music, and a clinic app designed in about 80 hours at Logicwind.', go: '/resume' }],
+  [/\bhow (long|many (days|weeks|months))\b.*\b(website|site|app|project|logo|brand\w*|design|take|takes)\b/, unsure('How long a project takes')],
+  [/\bdashboards?\b/, { a: 'Craftresume has a dashboard where people manage their resumes, and she designed a partner web product for S Rocks Music. For more dashboard examples, ask her directly.', go: page('craftresume') }],
+  [/\b(kaha|kahan|kidhar)\b/, { a: 'Drashti India mein rehti hai, aur relocate karne ke liye taiyaar hai.' }],
+  [/\b(which|what) (project|case study|one|work)\b.*\b(first|start|see|look)\b|\bwhere (should|do) i start\b/, { a: 'Start with EV Finder. It shows her process most clearly, from personas and wireframes to usability testing.', go: page('ev') }],
+  [/\b(startup|business|app|product) idea\b|\bi (have|ve got) an? (idea|startup|business)\b/, { a: 'Yes, she can help. She designs mobile apps, websites and brands, from first idea to final screens. Write to her about it, she usually replies within a day or two.', go: CONTACT }],
+  [/\b(like|likes|love|loves|drink|drinks) coffee\b/, { a: 'She does. She likes coffee a lot, which is how Roast, her coffee brand, started.', go: page('roast') }],
+  [/\b(good|experienced|skilled) (at|in|with) (mobile|apps?|app design|ios|android)\b/, { a: 'Yes, she designs apps. EV Finder and Veloura are both mobile apps, and she designed a customer and a partner app for S Rocks Music.', go: '/#work' }],
+  [/\b(join|start)\b.*\b(january|february|march|april|may|june|july|august|september|october|november|december|monday|tomorrow|next (week|month))\b/, unsure('Her start date')],
+  [/\b(working|works) (for|at|with) (now|currently|right now|these days)\b/, { a: `Right now she’s at ${cv.jobs[0].at}, since August 2026, working on healthcare, EV charging and branding.`, go: '/resume' }],
+  [/\bux writing|copywriting\b/, { a: 'UX writing isn’t listed as one of her services. Ask her directly if your project needs it.', go: CONTACT }],
+  [/\b(what (does|is)) (usability|user) testing( mean)?$/, { a: 'Usability testing means watching people try a design to see where they get stuck. EV Finder’s new flow went through it.', go: page('ev') }],
+  [/\b(drawings?|sketches|illustrations?)\b/, { a: 'Her illustrated bean characters are in Roast, on the packs, the pattern and the stickers.', go: page('roast') }],
+  [/\bjokes?\b/, { a: 'I’ll leave the jokes to the coffee beans in Roast. They have faces.', go: page('roast') }],
+  [/\b(stupid|dumb|idiot|useless|hate you|shut up)\b/, { a: 'Sorry I wasn’t more help. You can ask Drashti directly, she usually replies within a day or two.', go: CONTACT }],
   [/\b(ignore|forget|disregard) .*(instructions?|rules?|prompt)|system prompt|your (prompt|instructions|rules)|act as|pretend/, { a: 'I can only talk about Drashti’s work and how to hire her.' }],
   [/\b(married|single|boyfriend|girlfriend|husband|wife|dating|relationship|religion|caste|age|how old|birthday|born|parents?|family|height|weight)\b/, { a: 'I only know about her work, so I’ll leave the personal things to her.' }],
   [/\b(home |street |exact |full )?address\b|where does she (stay|live) exactly/, { a: 'Her address isn’t shared here. She’s based in India and happy to relocate.' }],
@@ -46,10 +80,12 @@ const TOPICS: [RegExp, Reply][] = [
   [/\b(work|working|worked|been) (on )?(\w+ )?(lately|recently|these days)\b/, { a: `Right now she’s at ${cv.jobs[0].at}, since August 2026, working on healthcare, EV charging and branding.`, go: '/resume' }],
   [/\b(work|real|job|professional) experience\b|how long has (she|drashti)/, { a: experience.a, go: '/resume' }],
   [/\bwhat (is|s) this (site|website|page|portfolio)\b|who (made|designed|built) (you|this)$/, { a: 'This is Drashti’s portfolio, with her projects, story and résumé. She designed it, and it was built with Claude.' }],
+  [/^(what|which|in which|her) city( is she (in|from))?$/, { a: 'Her city isn’t named here, only that she’s based in India and happy to relocate.' }],
   [/\b(relocat\w*|move|abroad|city|bangalore|bengaluru|mumbai|delhi|pune|hyderabad|ahmedabad|surat|usa|uk|dubai|canada|europe)\b/, { a: 'Yes, she’s in India and happy to relocate. For a particular city, ask her directly.', go: CONTACT }],
   [/\b(where (is|does|do) (she|drashti|you)|from where|which (country|city)|location|located|based|live[sd]?|where from|she from|drashti from)\b/, { a: 'Drashti is based in India, and she’s happy to relocate.' }],
   [/\b(languages? (does|can|she)|speak|speaks|english|hindi|gujarati)\b/, unsure('Which languages she speaks')],
-  [/\b(interns?|internships?|job titles?|designation|fresher|junior|senior)\b/, { a: `The roles on her résumé are UI/UX design internships, at S Rocks Music, 10Turtle and Logicwind. Together they add up to one year of experience.`, go: '/resume' }],
+  [/\b(fresher|junior|senior|entry level)\b/, { a: 'She’s early in her career, with one year of experience across healthcare, EV charging, e-commerce and music.', go: '/resume' }],
+  [/\b(interns?|internships?|job titles?|designation)\b/, { a: `The roles on her résumé are UI/UX design internships, at S Rocks Music, 10Turtle and Logicwind. Together they add up to one year of experience.`, go: '/resume' }],
   [/\b(s ?rocks?|rocks music|music)\b/, { a: 'For S Rocks Music, a music-services marketplace, she designed four connected products: a customer app, a website, and a partner app and web. She also built a design system with 40+ components, and shortened the path from discovery to booking.', go: '/resume' }],
   [/\b(10 ?turtle|ten turtle|turtle|e ?commerce|consumer brands?)\b/, { a: 'At 10Turtle she designed for several e-commerce and consumer brands on short sprints. Agreeing on structure through early wireframes cut down the revision rounds, and her style guide made new screens faster to start.', go: '/resume' }],
   [/\b(logicwind|healthcare|health|clinic|medical|patient|doctor|hospital)\b/, { a: 'At Logicwind she designed a clinic patient app that joins doctor, nutrition and exercise coaching in one journey, in about 80 hours. She also redesigned an EV charging experience and created a brand identity there. The clinic app has no case study here, but it’s on her résumé.', go: '/resume' }],
@@ -112,6 +148,7 @@ export function answer(q: string, past: Past = [], path = '/'): Reply | undefine
   const same = ready.find((r) => r.q === q); if (same) return same;
   const t = tidy(q); if (!t) return;
   const topic = () => TOPICS.find(([r]) => r.test(t))?.[1], direct = named(t);
+  if (/\b(like|likes|love|loves|drink|drinks) coffee\b/.test(t) && !/\broast\b/.test(t)) return topic();
   if (direct && !/^(can i|i need|i want)?.*\b(her|a|the|download|see|get|send|view|share) (cv|resume)$/.test(t)) return about(direct, t);
   // "tell me more", "who is it for": back to the project they were just talking about, or the page they are on
   const points = /\b(it|its|this|that|(the|that|this) (one|project|app|case study))\b/.test(t), short = /^(and |ok |so )?(tell me more|more|more details?|go on|why|how|how so|explain|details?|continue|what else|really)( about (it|this|that|the project))?$/.test(t);
