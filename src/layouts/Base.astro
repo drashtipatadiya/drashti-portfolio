@@ -31,6 +31,10 @@ const nav = [['/#work', 'Work', '/works'], ['/about', 'About', '/about'], ['/res
     <slot />
     <Crew />
     <Helper />
-    <script>import '../scripts/main.ts';</script>
+    <script>
+      import '../scripts/main.ts';
+      import { initAnalytics } from '../scripts/analytics';
+      if (import.meta.env.PROD) initAnalytics();
+    </script>
   </body>
 </html>
