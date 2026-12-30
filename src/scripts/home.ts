@@ -44,11 +44,20 @@ function post(mo: boolean, signal: AbortSignal) {
       .fromTo('.tick', { opacity: 0, scale: 2.4, rotation: 30 }, { opacity: 1, scale: 1, rotation: 4, duration: .24 * D, ease: 'power3.in' }).to(env, { scale: .97, duration: .08 * D, yoyo: true, repeat: 1 }).fromTo(sent, { opacity: 0, y: 18, rotation: -5 }, { opacity: 1, y: 0, rotation: -2, duration: .5 * D, ease: 'back.out(2)' }, '<'); };
   const open = () => { done = false; busy = true; b.textContent = 'Post it'; said.textContent = ''; letter.inert = form.noValidate = false; form.classList.remove('done');
     gsap.timeline({ onComplete: () => { busy = false; gsap.set([letter, flap, '.tick', env, b, sent], { clearProps: 'all' }); $('#msg').focus({ preventScroll: true }); } }).to([sent, '.tick'], { opacity: 0, duration: .2 * D }).to(flap, { rotationX: 180, duration: .4 * D, ease: 'power2.inOut' }, '<').set(flap, { zIndex: 0 }).set(letter, { opacity: 1 }).to(letter, { y: 0, scaleY: 1, duration: .6 * D, ease: 'back.out(1.1)' }).to(env, { y: 0, duration: .5 * D, ease: 'power3.inOut' }, '<'); };
-  form.addEventListener('submit', async (e) => { e.preventDefault(); if (busy) return; if (done) return open(); const name = $<HTMLInputElement>('#who'), msg = $<HTMLTextAreaElement>('#msg'); for (const f of [name, msg]) if (!f.value.trim()) { f.value = ''; f.reportValidity(); return; }
+  form.addEventListener('submit', async (e) => { e.preventDefault(); if (busy) return; if (done) return open();
+    const fields = [$('#who'), $('#msg'), $('#mail')] as (HTMLInputElement | HTMLTextAreaElement)[];
+    for (const field of fields) {
+      if (!field.value.replace(/[\p{White_Space}\p{Default_Ignorable_Code_Point}\p{Cc}]/gu, '')) field.value = '';
+    }
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    for (const field of fields) data.set(field.name, field.value.trim());
     busy = true; b.textContent = 'Posting…'; said.textContent = ''; let ok = false;
     // our own function answers in about a second; FormSubmit is slow and only steps in when that one is down
-    try { const r = await fetch('/api/letter', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))), signal: AbortSignal.timeout(12000) }); ok = r.ok && (await r.json()).ok === true; } catch { /* the next line tries another way */ }
-    if (!ok) try { const r = await fetch(`https://formsubmit.co/ajax/${form.dataset.mail}`, { method: 'POST', headers: { accept: 'application/json' }, body: new FormData(form), signal: AbortSignal.timeout(90000) }), j = await r.json().catch(() => ({})); ok = r.ok && String(j.success) === 'true'; } catch { /* no connection: the letter stays on the card */ }
+    try { const r = await fetch('/api/letter', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.fromEntries(data)), signal: AbortSignal.timeout(12000) });
+      if (r.status === 400) { busy = false; b.textContent = 'Post it'; said.textContent = 'Please check your name, message and email.'; return; }
+      ok = r.ok && (await r.json()).ok === true; } catch { /* the next line tries another way */ }
+    if (!ok) try { const r = await fetch(`https://formsubmit.co/ajax/${form.dataset.mail}`, { method: 'POST', headers: { accept: 'application/json' }, body: data, signal: AbortSignal.timeout(90000) }), j = await r.json().catch(() => ({})); ok = r.ok && String(j.success) === 'true'; } catch { /* no connection: the letter stays on the card */ }
     if (signal.aborted) return; if (ok) { said.textContent = 'Sent! Thank you, I’ll reply soon.'; sent.querySelector('span')!.textContent = name.value.trim().split(/\s+/)[0].slice(0, 18); form.reset(); $<HTMLInputElement>('.mail [name=topic]').value = 'Not picked'; b.textContent = 'Posted'; return close(); }
     busy = false; b.textContent = 'Post it'; said.innerHTML = `It didn’t go through, but your letter is still here. Try again, or write to <a href="mailto:${form.dataset.mail}">${form.dataset.mail}</a>.`; if (mo) gsap.fromTo(env, { x: -9 }, { x: 0, duration: .5, ease: 'elastic.out(1.2, .3)' }); }, { signal });
 }
