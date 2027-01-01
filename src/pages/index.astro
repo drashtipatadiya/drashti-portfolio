@@ -12,7 +12,7 @@ let s = 77; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
 const many = Array.from({ length: 10 }, () => { const o: number[][] = []; let y = 12; while (y < 128) { const h = [6, 10, 22, 34][Math.floor(r() * 4)], c = r() > .55 ? 2 : 1; for (let i = 0; i < c; i++) o.push([10 + i * (c === 2 ? 42 : 0), y, c === 2 ? 38 : (r() > .5 ? 80 : 54), Math.min(h, 138 - y)]); y += h + 7; } return o; });
 const photos = [[face, 'Drashti smiling in a bright office, in a navy blazer and a blue shirt.', 'that’s me'], [read, 'Drashti reading a book beside a gramophone in a wooden room full of lamps.', 'reading'], [space, 'Drashti taking a mirror photo through a hand-painted frame of planets and an astronaut.', 'another me'], [sea, 'An orange sunset over the sea.', 'the sea']] as const;
 ---
-<Base page="home">
+<Base page="home" image="/og/home-current.jpg">
   <main id="main">
     <section class="hero" id="start">
       <div class="say-hi"><p class="hi hand">hi, <Bit src={faceBit} alt="Drashti, smiling" round more={[readBit, spaceBit]} /> I’m Drashti</p>
