@@ -3,5 +3,5 @@ import { site } from '../data/site'; import Doodle from './Doodle.astro';
 /** pad: the sheet people draw on. The page that shows a received doodle goes without it */
 const { pad = true } = Astro.props;
 ---
-<footer class="foot">{pad && <Doodle />}
-<p>© 2026 Drashti Patadiya. Designed by me, with a lot of coffee.</p>{Object.entries(site.links).map(([k, v]) => <a href={v} target="_blank" rel="me noopener">{k}</a>)}</footer>
+<footer class="foot" id="footer">{pad && <Doodle />}
+<p>© 2026 Drashti Patadiya. Designed by me, with a lot of coffee.</p>{Object.entries({ ...site.links, Medium: 'https://medium.com/@drashtipatadiya', X: 'https://x.com/drstiipatadiya' }).map(([k, v]) => <a href={v} target="_blank" rel="me noopener">{k}</a>)}</footer>
