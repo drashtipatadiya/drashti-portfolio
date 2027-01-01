@@ -10,7 +10,7 @@ const faq = [['what do you|design?', 'Web, apps, brands', 'Also motion design an
 // nine other ways to lay out the same screen
 let s = 77; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
 const many = Array.from({ length: 10 }, () => { const o: number[][] = []; let y = 12; while (y < 128) { const h = [6, 10, 22, 34][Math.floor(r() * 4)], c = r() > .55 ? 2 : 1; for (let i = 0; i < c; i++) o.push([10 + i * (c === 2 ? 42 : 0), y, c === 2 ? 38 : (r() > .5 ? 80 : 54), Math.min(h, 138 - y)]); y += h + 7; } return o; });
-const photos = [[face, 'Drashti smiling in a bright office, in a navy blazer and a blue shirt.', 'that’s me'], [read, 'Drashti reading a book beside a gramophone in a wooden room full of lamps.', 'reading'], [space, 'Drashti taking a mirror photo through a hand-painted frame of planets and an astronaut.', 'in space'], [sea, 'An orange sunset over the sea.', 'the sea']] as const;
+const photos = [[face, 'Drashti smiling in a bright office, in a navy blazer and a blue shirt.', 'that’s me'], [read, 'Drashti reading a book beside a gramophone in a wooden room full of lamps.', 'reading'], [space, 'Drashti taking a mirror photo through a hand-painted frame of planets and an astronaut.', 'another me'], [sea, 'An orange sunset over the sea.', 'the sea']] as const;
 ---
 <Base page="home">
   <main id="main">
