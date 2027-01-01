@@ -45,7 +45,7 @@ const photos = [[face, 'Drashti smiling in a bright office, in a navy blazer and
 
     <section class="me" id="about">
       <div class="pile" data-pile>{photos.map(([src, alt, cap], i) => <figure style={`--i:${i}`}><Image src={src} alt={alt} width={520} quality={84} draggable="false" loading="lazy" /><figcaption class="hand">{cap}</figcaption></figure>)}</div>
-      <div><h2>It started with <span class="nb"><Bit src={daisy} alt="" tilt={8} /> drawing.</span> Design gave it a&nbsp;purpose.</h2><p class="tell">I work in <span class="nb"><Bit src={figma} alt="" tilt={5} /> Figma</span>, designing apps, websites and brands for AI, SaaS and music tech.</p><Lnk href="/about">More about me</Lnk><p class="tell">Drag the photos around, then&nbsp; <Part kind="button" act="tidy" label="put them back" c="#fff" /></p></div>
+      <div><h2>It started with <span class="nb"><Bit src={daisy} alt="" tilt={8} /> drawing.</span> Design gave it a&nbsp;purpose.</h2><p class="tell">I work in <span class="nb"><Bit src={figma} alt="" tilt={5} /> Figma</span>, designing apps, websites and brands for AI, SaaS and music tech.</p><Lnk href="/about">More about me</Lnk><p class="tell">Drag the photos around.<span data-reset-photo style="visibility:hidden"> <Part kind="button" act="tidy" label="put them back" c="#fff" /></span></p></div>
     </section>
 
     <section class="post" id="contact" aria-labelledby="contact-t">

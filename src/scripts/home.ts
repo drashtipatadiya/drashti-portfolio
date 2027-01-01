@@ -32,8 +32,45 @@ function desk(signal: AbortSignal) {
 }
 function photos(signal: AbortSignal) {
   const pile = $('[data-pile]'), f = [...pile.children] as HTMLElement[]; let z = 20, shown = false;
+  // Capture the CSS layout before the entrance animation or a drag changes it.
+  const origins = f.map(el => ({
+    x: gsap.getProperty(el, 'x') as number,
+    y: gsap.getProperty(el, 'y') as number,
+    rotation: gsap.getProperty(el, 'rotation') as number,
+    zIndex: el.style.zIndex
+  }));
+  const tidy = $<HTMLButtonElement>('[data-act="tidy"]');
+  const reset = $('[data-reset-photo]');
+  const moved = new Set<HTMLElement>();
+  const updateReset = () => {
+    reset.style.visibility = moved.size ? 'visible' : 'hidden';
+  };
+  tidy.addEventListener('click', () => {
+    moved.clear();
+    updateReset();
+    z = 20;
+    f.forEach((el, i) => {
+      const { zIndex, ...position } = origins[i];
+      const drag = Draggable.get(el);
+      drag?.tween?.kill();
+      gsap.killTweensOf(el);
+      el.style.zIndex = zIndex;
+      gsap.to(el, {
+        ...position, scale: 1, duration: .65, delay: i * .05, ease: 'back.out(1.2)',
+        onComplete: () => { drag?.update(); }
+      });
+    });
+  }, { signal });
   ScrollTrigger.create({ trigger: pile, start: 'top 72%', onEnter: () => { if (shown) return; shown = true; gsap.from(f, { y: -innerHeight * .8, x: (i) => (i - 1.5) * 260, rotation: (i) => (i % 2 ? 90 : -110), duration: .8, stagger: { each: .13, from: 'end' }, ease: 'power3.out' }); gsap.fromTo(f.map((x) => x.querySelector('img')), { filter: 'brightness(2.6) contrast(.2) saturate(0)' }, { filter: 'brightness(1) contrast(1) saturate(1)', duration: 2.6, delay: .7, stagger: .1, ease: 'power1.inOut', clearProps: 'filter' }); } });
-  f.forEach((el) => { let px = 0; const d = Draggable.create(el, { zIndexBoost: false, type: 'x,y', inertia: true, bounds: { minX: -innerWidth * .3, maxX: innerWidth * .45, minY: -190, maxY: 190 }, edgeResistance: .7, allowNativeTouchScrolling: true, onPress() { el.style.zIndex = String(++z); px = this.x; gsap.to(el, { scale: 1.05, duration: .2 }); }, onDrag() { gsap.to(el, { rotation: gsap.utils.clamp(-16, 16, (this.x - px) * 1.4), duration: .4 }); px = this.x; }, onRelease() { gsap.to(el, { scale: 1, duration: .35, ease: 'back.out(2)' }); } })[0]; signal.addEventListener('abort', () => d.kill()); });
+  f.forEach((el, i) => {
+    let px = 0;
+    const track = () => {
+      const x = Number(gsap.getProperty(el, 'x')), y = Number(gsap.getProperty(el, 'y'));
+      if (Math.hypot(x - origins[i].x, y - origins[i].y) > 1) moved.add(el);
+      else moved.delete(el);
+      updateReset();
+    };
+    const d = Draggable.create(el, { zIndexBoost: false, type: 'x,y', inertia: true, bounds: { minX: -innerWidth * .3, maxX: innerWidth * .45, minY: -190, maxY: 190 }, edgeResistance: .7, allowNativeTouchScrolling: true, onDragStart() { el.style.zIndex = String(++z); }, onPress() { px = this.x; gsap.to(el, { scale: 1.05, duration: .2 }); }, onThrowComplete: track, onDrag() { track(); gsap.to(el, { rotation: gsap.utils.clamp(-16, 16, (this.x - px) * 1.4), duration: .4 }); px = this.x; }, onRelease() { gsap.to(el, { scale: 1, duration: .35, ease: 'back.out(2)' }); } })[0]; signal.addEventListener('abort', () => d.kill()); });
 }
 /** The letter is really sent first (FormSubmit, straight to the inbox). Then it slides in, the flap shuts, a stamp lands, and the closed envelope stays with a thank you. */
 function post(mo: boolean, signal: AbortSignal) {

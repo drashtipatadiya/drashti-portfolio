@@ -7,8 +7,6 @@ export function acts(signal: AbortSignal) {
   const swap = (e: Element, t: string) => { if (e.textContent === t) return; e.textContent = t; gsap.fromTo(e, { y: 7, rotation: -2, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: .35, ease: 'back.out(2.5)' }); };
   // home: a random flap, never the one that is open
   click('ask', (b) => { const f = all('[data-teller] button'), t = f.filter((x) => x.getAttribute('aria-expanded') !== 'true'); gsap.fromTo('[data-teller]', { rotation: 0 }, { rotation: 360, duration: .8, ease: 'power2.inOut', onComplete: () => gsap.utils.random(t).click() }); swap(b, gsap.utils.random(['again', 'once more', 'keep spinning'].filter((x) => x !== b.textContent))); });
-  // home: put the thrown photos back
-  click('tidy', (b) => { gsap.to('[data-pile] figure', { x: 0, y: 0, rotation: (i: number) => [-7, 4, 9, -3][i % 4], duration: .7, stagger: .06, ease: 'back.out(1.3)' }); swap(b, 'all done'); setTimeout(() => swap(b, 'put them back'), 2200); });
   // home: the first line of the letter, typed for you
   let typing: gsap.core.Tween | undefined; click('start', (b) => { const m = document.querySelector<HTMLTextAreaElement>('#msg'); if (!m || m.closest('.done')) return; document.querySelector<HTMLInputElement>('.mail [name=topic]')!.value = b.dataset.topic!; const t = b.dataset.text!, s = { n: 0 }; typing?.kill(); typing = gsap.to(s, { n: t.length, duration: t.length * .035, ease: 'none', onUpdate: () => { m.value = t.slice(0, Math.round(s.n)); } }); });
   // about: the photo starts as a drawing, once, by itself
